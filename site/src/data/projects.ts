@@ -26,14 +26,14 @@ export const projects: Project[] = [
     headline: 'Making crypto feel safe enough to trade',
     story: 'Rebuilt onboarding so first‑time traders could trust crypto enough to start.',
     tags: ['Crypto', 'Mobile'],
-    years: '2023 – now',
+    years: '2023 – 2026',
     colour: '--w-roqqu',
     metrics: [
       { value: '+22%', label: 'onboarding → first trade' },
       { value: '+18%', label: 'trade completion' },
     ],
     receipt: [
-      ['ONBOARDING TIME', '-45%'],
+      ['KYC COMPLETION', '40→65%'],
       ['FIRST TRADE', '+22%'],
       ['TRADE COMPLETION', '+18%'],
       ['QASH TXNS / YR1', '101,045'],
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     headline: 'Co-founding a payment-link tool: ₦2M+ volume, and what fraud taught me',
     story: 'Co-founded a payment-link tool, and learned what fraud teaches you.',
     tags: ['Fintech', 'Founder'],
-    years: '2021 – 2023',
+    years: '2021 – 2022',
     colour: '--w-clink',
     metrics: [
       { value: '+20%', label: 'conversion' },
@@ -158,13 +158,13 @@ export const projects: Project[] = [
     name: 'Edubanc',
     headline: 'School-fee loans, teacher training and school banking for Sterling Bank',
     tags: ['EdTech', 'Banking', 'Web + Mobile + Admin'],
-    years: '2019 – 2023',
+    years: '2019 – 2021',
     colour: '--w-edubanc',
     metrics: [
-      { value: '₦45M+', label: 'loan volume' },
+      { value: '₦45M+', label: 'in transactions' },
       { value: '1,000+', label: 'schools onboarded' },
     ],
-    receipt: [['LOANS', '₦45M+'], ['SCHOOLS', '1,000+'], ['USERS', '4,000+']],
+    receipt: [['VOLUME', '₦45M+'], ['SCHOOLS', '1,000+'], ['USERS', '4,000+']],
   },
   {
     slug: 'stemuli',

@@ -74,7 +74,7 @@ const contracts = [
   meta={[
     ['Role', 'Senior Product Designer'],
     ['Team', 'Product design team of 5, plus PM & engineering'],
-    ['Timeline', 'Nov 2023 – present'],
+    ['Timeline', 'Nov 2023 – Nov 2026'],
     ['Platform', 'iOS · Android'],
     ['Scope', 'Onboarding, payments, Stocks, Staking, AEON, Contracts'],
   ]}
@@ -86,11 +86,11 @@ const contracts = [
     did: 'First I fixed the foundations where trust is won or lost: identity verification, sending and tracking crypto, fiat in and out with Qash, and self-serve tools. Then I designed the new products that turned Roqqu into a multi-asset platform: tokenised Stocks, non-custodial Staking, AEON AI signals and perpetual Contracts.',
   }}
   results={[
-    { value: '−45%', label: 'onboarding time' },
     { value: '+22%', label: 'onboarding → first transaction' },
     { value: '+18%', label: 'successful trade completion' },
-    { value: '101k', label: 'Qash transactions in year one' },
-    { value: '−30%', label: 'support queries' },
+    { value: '40→65%', label: 'KYC completion' },
+    { value: '+45%', label: 'daily active users' },
+    { value: '−30%', label: 'support tickets' },
   ]}
 >
   <section class="wrap sec">
@@ -128,7 +128,7 @@ const contracts = [
       <div class="d-cols" data-reveal>
         <div><h4 class="mono">Insight</h4><p>Users quit when they didn’t know how many steps were left, why a document was needed, or why it was rejected.</p></div>
         <div><h4 class="mono">Decision</h4><p>Say what we need up front. Ask one thing per screen and explain why. Coach before the camera opens, guide liveness one instruction at a time, and show processing as a live checklist with a clear finish.</p></div>
-        <div><h4 class="mono">Result</h4><p class="big">−45% onboarding time</p></div>
+        <div><h4 class="mono">Result</h4><p class="big">KYC completion up from 40% to 65%</p></div>
       </div>
     </div>
     <div class="wrap-bleed"><Screens shots={kyc} label="KYC flow screens" /></div>
@@ -202,8 +202,7 @@ const contracts = [
         <div><h4 class="mono">What I designed</h4><p>A mode switcher that keeps Crypto, Qash, Web3 and Stocks separate but one tap apart. An intro that explains tokenised assets and answers the obvious questions (“Do I really own it?”) before the first buy. Fiat-amount buying, stock detail with financials and news, a dividends dashboard and a shareable first-stock milestone.</p></div>
         <div><h4 class="mono">Design principle</h4><p class="big">Explain before you sell</p></div>
       </div>
-      <ul class="kpis" role="list"><li><b class="ph">XXk</b><span>stock investors</span></li><li><b class="ph">$XXM</b><span>volume traded</span></li><li><b class="ph">XX%</b><span>first-time investors</span></li></ul>
-      <Draft>Placeholder metrics. Replace XX with real numbers.</Draft>
+      <ul class="kpis" role="list"><li><b>20k+</b><span>customers have bought stocks</span></li><li><b>2</b><span>markets: Nigerian and US equities</span></li></ul>
     </div>
     <div class="wrap-bleed"><Screens shots={stocks} label="Stocks and commodities screens" /></div>
   </section>
@@ -217,8 +216,6 @@ const contracts = [
         <div><h4 class="mono">What I designed</h4><p>A return calculator before any commitment. A preview that puts APY, payout frequency, unbonding period and fees side by side. A “How it works” that’s upfront about the trade-offs: APY is variable, unbonding takes days, rewards aren’t guaranteed. Every stake state (active, deactivating, withdrawable) is made visible.</p></div>
         <div><h4 class="mono">Design principle</h4><p class="big">Trust comes from the fine print</p></div>
       </div>
-      <ul class="kpis" role="list"><li><b class="ph">$XXM</b><span>total value staked</span></li><li><b class="ph">XXk</b><span>active stakers</span></li><li><b class="ph">XX%</b><span>stake from Web3 wallet users</span></li></ul>
-      <Draft>Placeholder metrics. Replace XX with real numbers.</Draft>
     </div>
     <div class="wrap-bleed"><Screens shots={staking} label="Staking screens" /></div>
   </section>
@@ -232,8 +229,6 @@ const contracts = [
         <div><h4 class="mono">What I designed</h4><p>Entry points where traders already are (home, futures, contract detail). A tone of structure over hype. Signals that always show their reasoning: the setup, the indicators, entry, stop loss and take profit. One step from insight to position, with confirmation and an undo.</p></div>
         <div><h4 class="mono">Design principle</h4><p class="big">AI should explain, not just predict</p></div>
       </div>
-      <ul class="kpis" role="list"><li><b class="ph">XXk</b><span>signals viewed</span></li><li><b class="ph">XX%</b><span>signal → position</span></li><li><b class="ph">XX%</b><span>premium conversion</span></li></ul>
-      <Draft>Placeholder metrics. Replace XX with real numbers.</Draft>
     </div>
     <div class="wrap-bleed"><Screens shots={aeon} label="AEON AI signal screens" /></div>
   </section>
@@ -247,8 +242,7 @@ const contracts = [
         <div><h4 class="mono">What I designed</h4><p>Guided first-timer onboarding and how-to videos. Margin mode and order types explained in one line each, with the safer option recommended. Liquidation price, margin and fees shown before you commit, and slide-to-confirm instead of a tap. Clear close-trade summaries, shareable P&amp;L cards that double as referrals, and daily trading challenges with leaderboards.</p></div>
         <div><h4 class="mono">Design principle</h4><p class="big">Make risk impossible to miss</p></div>
       </div>
-      <ul class="kpis" role="list"><li><b class="ph">XXk</b><span>futures traders</span></li><li><b class="ph">$XXM</b><span>monthly volume</span></li><li><b class="ph">XX%</b><span>joined a trading challenge</span></li></ul>
-      <Draft>Placeholder metrics. Replace XX with real numbers.</Draft>
+      <ul class="kpis" role="list"><li><b>₦12B+</b><span>traded in the first 100 days (~$8M)</span></li><li><b>33k+</b><span>traders</span></li><li><b>25k+</b><span>orders across 56 assets</span></li></ul>
     </div>
     <div class="wrap-bleed"><Screens shots={contracts} label="Contracts futures trading screens" /></div>
   </section>
@@ -260,12 +254,14 @@ const contracts = [
     <div class="txt" data-reveal>
       <table class="rtable">
         <tbody>
-          <tr><th>Onboarding time</th><td>−45%</td></tr>
           <tr><th>Onboarding → first transaction</th><td>+22%</td></tr>
           <tr><th>Successful trade completion</th><td>+18%</td></tr>
+          <tr><th>KYC completion</th><td>40% → 65%</td></tr>
+          <tr><th>Daily active users</th><td>+45%</td></tr>
+          <tr><th>Support tickets</th><td>−30%</td></tr>
           <tr><th>Qash transactions, year one</th><td>101,045</td></tr>
-          <tr><th>Support queries</th><td>−30%</td></tr>
-          <tr><th>User satisfaction (survey)</th><td>+20%</td></tr>
+          <tr><th>Contracts, first 100 days</th><td>₦12B+ traded · 33,000+ traders</td></tr>
+          <tr><th>Customers who have bought stocks</th><td>20,000+</td></tr>
         </tbody>
       </table>
       <Draft>A one-line quote from a PM or engineer here would make this much stronger.</Draft>
