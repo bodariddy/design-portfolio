@@ -40,7 +40,7 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
         )}
         <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
       </div>
-      <p class="r-time mono"><span data-lagos-clock>—</span> · Lagos</p>
+      <p class="r-time mono clock-line"><span data-lagos-clock></span> · Lagos</p>
     </div>
   </aside>
 )}
@@ -97,7 +97,7 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
           <a class="m-mail" href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.linkedin} rel="noopener">LinkedIn ↗</a>
         </div>
-        <p class="mono muted m-time" style="--i:6"><span data-lagos-clock>—</span> in Lagos · Open to senior roles</p>
+        <p class="mono muted m-time" style="--i:6"><span class="clock-line"><span data-lagos-clock></span> in </span>Lagos · Open to senior roles</p>
       </aside>
     </div>
   </div>

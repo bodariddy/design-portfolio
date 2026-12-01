@@ -26,7 +26,7 @@ import { site, updated } from '../data/site';
           <p>You can find me on <a href={site.linkedin} rel="noopener">LinkedIn</a>, or reach me by <a href={`mailto:${site.email}`}>email</a>.</p>
         </div>
         <dl class="facts">
-          <div><dt class="label">Based in</dt><dd>Lagos · <span id="clock">—</span> WAT</dd></div>
+          <div><dt class="label">Based in</dt><dd>Lagos<span class="clock-line"><span aria-hidden="true">·</span><span id="clock"></span>WAT</span></dd></div>
           <div><dt class="label">Studied</dt><dd>Computer Science, FUNAAB</dd></div>
           <div><dt class="label">Focus</dt><dd>Fintech · Crypto · Platforms</dd></div>
           <div><dt class="label">Status</dt><dd><span class="live"></span>Open to senior roles</dd></div>
@@ -83,6 +83,7 @@ import { site, updated } from '../data/site';
   .lede { font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; letter-spacing: -.015em; max-width: 30ch; margin: 0 0 40px; }
   .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin: 0; max-width: 560px; }
   .facts div { border-top: 1.5px solid var(--line); padding-top: 10px; }
+  .facts .clock-line { display: inline-flex; gap: .4em; }
   .facts dd { margin: 4px 0 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
   .live { width: 8px; height: 8px; border-radius: 50%; background: #2fb36a; animation: ping 2s infinite; }
   @keyframes ping { 0% { box-shadow: 0 0 0 0 #2fb36a88 } 70% { box-shadow: 0 0 0 8px #2fb36a00 } 100% { box-shadow: 0 0 0 0 #2fb36a00 } }

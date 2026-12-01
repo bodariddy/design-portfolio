@@ -175,6 +175,8 @@ img { max-width: 100%; display: block; }
 .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
 .serif { font-family: var(--f-serif); font-weight: 400; font-style: italic; letter-spacing: 0; }
 .muted { color: var(--muted); }
+/* Live clocks are filled in by script; until then (or with JS off) the clock and its separators stay hidden */
+.clock-line:has(> [data-lagos-clock]:empty), .clock-line:has(> #clock:empty) { display: none; }
 /* Section labels: quiet sentence-case sans (mono is kept for data: dates, numbers, tags) */
 .label { font-family: var(--f-body); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
