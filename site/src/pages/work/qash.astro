@@ -56,11 +56,9 @@ const cards = [
     did: 'I designed Qash first as the fiat layer inside Roqqu, then co-designed the standalone app with one other designer: passkey and face-verified onboarding, multi-currency accounts, swaps, virtual cards, recurring bills, rewards and currency themes.',
   }}
   results={[
-    { value: '101k', label: 'transactions in year one (in Roqqu)' },
-    { value: '8', label: 'currencies: NGN, GHS, KES, TZS, GBP, USD, EUR, CAD' },
-    { value: '0', label: 'passwords: passkey sign-in' },
-    { value: '30s', label: 'to create a virtual card' },
+    { value: '101,045', label: 'transactions in year one (in Roqqu)' },
   ]}
+  scope={['8 currencies: NGN, GHS, KES, TZS, GBP, USD, EUR, CAD']}
 >
   <section class="wrap sec">
     <p class="side mono">01 · Context</p>
@@ -91,7 +89,7 @@ const cards = [
       <h2>Secure without passwords</h2>
       <div class="d-cols" data-reveal>
         <div><h4 class="mono">Insight</h4><p>Passwords and OTPs were both the weakest security link and the biggest source of friction for returning users.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Face verification during sign-up, coached before the camera opens. Then passkeys for sign-in and for confirming transactions, with a passcode fallback and clear failure states when a passkey can’t be created.</p></div>
+        <div><h4 class="mono">Decision</h4><p>Face verification during sign-up, coached before the camera opens. Then passkeys for sign-in and for confirming transactions, with a passcode fallback and clear failure states when a passkey can’t be created. There are no passwords at all.</p></div>
         <div><h4 class="mono">Principle</h4><p class="big">The safest path is the easiest one</p></div>
       </div>
     </div>
@@ -130,7 +128,7 @@ const cards = [
       <h2>Cards, bills and rewards that stay out of the way</h2>
       <div class="d-cols" data-reveal>
         <div><h4 class="mono">Scope</h4><p>Virtual cards for online spending, recurring bill payments and coupon rewards.</p></div>
-        <div><h4 class="mono">Decisions</h4><p>Name and theme each card for its purpose (Netflix, travel, shopping). Fund, freeze and settings sit in one row, and freezing is explained before you tap. Recurring bills can be edited or stopped in two taps. Rewards are coupons you can see, claim and track.</p></div>
+        <div><h4 class="mono">Decisions</h4><p>Name and theme each card for its purpose (Netflix, travel, shopping). Fund, freeze and settings sit in one row, and freezing is explained before you tap. Recurring bills can be edited or stopped in two taps. Rewards are coupons you can see, claim and track. A new virtual card is designed to take 30 seconds to create.</p></div>
         <div><h4 class="mono">Principle</h4><p class="big">Control, always one tap away</p></div>
       </div>
     </div>

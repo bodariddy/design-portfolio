@@ -45,11 +45,7 @@ const collect = [
     problem: 'Group money in Nigeria usually lives in one person’s personal account: estate dues, family contributions, club funds. Nobody else can see the balance, and every payment depends on trusting that one person.',
     did: 'I designed Weave end to end: Purses (shared accounts with their own account numbers), pools for different purposes, collections, multi-signatory approvals, bill payments and payouts, plus the brand, the design system and the store screenshots.',
   }}
-  results={[
-    { value: '2 of 3', label: 'signatory rules before money moves' },
-    { value: '4', label: 'collection types' },
-    { value: '100%', label: 'of payments visible to members' },
-  ]}
+  scope={['2-of-3 signatory rules before money moves', '4 collection types']}
 >
   <section class="wrap sec">
     <p class="side mono">01 · Context</p>
@@ -87,7 +83,7 @@ const collect = [
       <h2>No one spends alone</h2>
       <div class="d-cols" data-reveal>
         <div><h4 class="mono">Insight</h4><p>Transparency after the fact isn’t enough. Groups want a say before money leaves.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Signatory rules (e.g. 2 of 3) on every payout and bill. Each request shows the payee, the pool, the quote attached and who has approved so far. Then a shared history where everyone sees every payment.</p></div>
+        <div><h4 class="mono">Decision</h4><p>Signatory rules (e.g. 2 of 3) on every payout and bill. Each request shows the payee, the pool, the quote attached and who has approved so far. Then a shared history where everyone sees every payment. The rule: every payment is visible to every member.</p></div>
         <div><h4 class="mono">Principle</h4><p class="big">Trust, made visible</p></div>
       </div>
     </div>

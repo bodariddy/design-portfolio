@@ -51,8 +51,7 @@ export const projects: Project[] = [
     years: 'Closed beta',
     colour: '--w-qash',
     metrics: [
-      { value: '101k', label: 'transactions, year one' },
-      { value: '8', label: 'currencies' },
+      { value: '101,045', label: 'transactions in year one (in Roqqu)' },
     ],
     receipt: [
       ['TXNS / YR1', '101,045'],
@@ -73,8 +72,7 @@ export const projects: Project[] = [
     years: '2023 – 2026',
     colour: '--w-en1',
     metrics: [
-      { value: '7', label: 'products, 0 → 1' },
-      { value: '3', label: 'surfaces: web, admin, in-car' },
+      { value: '10 → 3', label: 'post-launch fixes per release' },
     ],
     receipt: [
       ['PRODUCTS', '7'],
@@ -139,10 +137,7 @@ export const projects: Project[] = [
     tags: ['Fintech', 'Group payments', 'Mobile'],
     years: 'Pre-launch',
     colour: '--w-weave',
-    metrics: [
-      { value: '2 of 3', label: 'signatory approvals' },
-      { value: '4', label: 'collection types' },
-    ],
+    metrics: [], // pre-launch: no measured results
     receipt: [
       ['PURSE', 'SHARED'],
       ['APPROVALS', '2 OF 3'],

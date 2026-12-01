@@ -19,11 +19,12 @@ interface Props {
   hero: ImageMetadata;
   heroAlt: string;
   tldr: { problem: string; did: string };
-  results: { value: string; label: string }[];
+  results?: { value: string; label: string }[]; // measured outcomes only
+  scope?: string[]; // what was built (counts, surfaces): shown as one quiet line, never as a result
   resultsNote?: string;
   stage?: { kind: 'phone' | 'browser'; screens: ImageMetadata[]; url?: string };
 }
-const { slug, title, sub, meta, hero, heroAlt, tldr, results, resultsNote, stage } = Astro.props;
+const { slug, title, sub, meta, hero, heroAlt, tldr, results = [], scope = [], resultsNote, stage } = Astro.props;
 const i = projects.findIndex(p => p.slug === slug);
 const p = projects[i];
 const live = projects.filter(x => hasPage(x.slug));
@@ -42,7 +43,7 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
         <div class="c-title">
           <span class="c-tag mono">{p.tags.slice(0, 2).join(' · ')}</span>
           <h1>{title}</h1>
-          <p class="c-out">{outcome}</p>
+          {outcome && <p class="c-out">{outcome}</p>}
           <p class="c-by mono"><span>{p.name}</span><span>{mins} min read</span></p>
         </div>
         <div class="c-media plate-vars">
@@ -69,10 +70,11 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
           <p class="lbl label">What I did</p>
           <p class="body-p">{tldr.did}</p>
         </div>
-        <ul class="results" role="list" data-reveal style={`--em:${Math.max(1.8, ...results.map(r => [...r.value].reduce((w, c) => w + (c === ' ' ? .25 : c === '→' ? .62 : .44), 0))).toFixed(2)}`}>
+        {results.length > 0 && <ul class="results" role="list" data-reveal style={`--em:${Math.max(1.8, ...results.map(r => [...r.value].reduce((w, c) => w + (c === ' ' ? .25 : c === '→' ? .62 : .44), 0))).toFixed(2)}`}>
           {results.map(r => <li><b>{r.value}</b><span>{r.label}</span></li>)}
-        </ul>
+        </ul>}
         {resultsNote && <p class="results-note">{resultsNote}</p>}
+        {scope.length > 0 && <p class="scope-line"><b>Scope</b>{scope.join(' · ')}</p>}
       </section>
 
       <article class="body case-body">
@@ -185,10 +187,12 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
 
   .c-over { padding-block: clamp(40px, 6vw, 80px) clamp(40px, 6vw, 72px); }
   .results { list-style: none; max-width: 1120px; margin: clamp(40px, 5vw, 64px) auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .results li { display: grid; align-content: start; gap: 8px; padding: 18px 18px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); container-type: inline-size; }
+  .results li { max-width: 300px; display: grid; align-content: start; gap: 8px; padding: 18px 18px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); container-type: inline-size; }
   /* All numbers in the row share one size: whatever lets the widest value (--em, estimated in ems) fit its card */
   .results b { display: flex; align-items: flex-end; height: clamp(30px, 3vw, 44px); white-space: nowrap; font-size: min(clamp(30px, 3vw, 44px), calc(100cqi / (var(--em, 1.8) * 1.22))); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .results-note { max-width: 1120px; margin: 14px auto 0; padding: 0 var(--gutter); color: var(--muted); font-size: 14px; }
+  .scope-line { max-width: 1120px; margin: 18px auto 0; padding: 0 var(--gutter); color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .scope-line b { color: var(--text); font-weight: 500; margin-right: .6em; }
   .results span { color: var(--muted); font-size: 14px; line-height: 1.35; }
 
   /* Up next */

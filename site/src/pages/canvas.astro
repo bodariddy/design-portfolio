@@ -79,7 +79,7 @@ const notes = [
               <div class="cap">
                 <div class="c-top"><strong><i></i>{p.name}</strong><span class="mono muted">{p.years}</span></div>
                 <p>{p.headline}</p>
-                <div class="chips">{p.metrics.map(m => <span><b>{m.value}</b> {m.label}</span>)}</div>
+                {p.metrics.length > 0 && <div class="chips">{p.metrics.map(m => <span><b>{m.value}</b> {m.label}</span>)}</div>}
               </div>
             </a>
           );
