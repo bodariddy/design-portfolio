@@ -94,3 +94,4 @@
 | 2026-12-01 | Wordmark: small uppercase mono **TOSIN LASISI** with an abstract mark (provisional: four-petal adire motif; alternatives rendered for comparison). Yellow dot and arrow retired | Tosin’s request |
 | 2026-12-01 | Work section follows Bill Guo’s sequence: full · pair (7/5) · caption-left/image-right · image-left/caption-right; flatter covers (6px radius, no hover lift) | Tosin’s reference |
 | 2026-12-01 | Mark finalised: four **pointed** adire petals (sharper edges, ref: Bill Guo), distinct from his single star. Share image rebuilt: new wordmark, Newsreader, and canonical Roqqu metrics (+22% / +18% / 40% → 65%) replacing stale "+30% revenue", "+22% activation", "₦45M+ processed" | Tosin’s request |
+| 2026-12-01 | /contact redirects (308) to /#contact via site/vercel.json; nothing links to /contact but typed or old links now land on the contact section | Tosin’s request |
