@@ -48,7 +48,7 @@ export const projects: Project[] = [
     headline: 'One app for money across borders: 8 currencies, cards and passkeys',
     story: 'Co-designed one app for moving money across eight currencies.',
     tags: ['Fintech', 'Payments', 'Cards'],
-    years: 'Closed beta',
+    years: '2024 – 2026',
     colour: '--w-qash',
     metrics: [
       { value: '101,045', label: 'transactions in year one (in Roqqu)' },
