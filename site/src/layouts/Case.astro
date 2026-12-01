@@ -68,8 +68,8 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
           <p class="lbl label">What I did</p>
           <p class="body-p">{tldr.did}</p>
         </div>
-        <ul class="results" role="list" data-reveal>
-          {results.map(r => <li style={`--n:${[...r.value].length}`}><b>{r.value}</b><span>{r.label}</span></li>)}
+        <ul class="results" role="list" data-reveal style={`--n:${Math.max(4, ...results.map(r => [...r.value].length))}`}>
+          {results.map(r => <li><b>{r.value}</b><span>{r.label}</span></li>)}
         </ul>
       </section>
 
@@ -184,7 +184,7 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
   .c-over { padding-block: clamp(40px, 6vw, 80px) clamp(40px, 6vw, 72px); }
   .results { list-style: none; max-width: 900px; margin: clamp(40px, 5vw, 64px) auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
   .results li { display: grid; align-content: start; gap: 8px; padding: 18px 18px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); container-type: inline-size; }
-  /* Long values (e.g. 40→65%) scale down to the card width instead of overflowing */
+  /* All numbers in the row share one size: whatever lets the longest value (--n chars) fit its card */
   .results b { display: flex; align-items: flex-end; height: clamp(30px, 3vw, 44px); white-space: nowrap; font-size: min(clamp(30px, 3vw, 44px), calc(100cqi / (var(--n, 4) * .6))); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .results span { color: var(--muted); font-size: 14px; line-height: 1.35; }
 
