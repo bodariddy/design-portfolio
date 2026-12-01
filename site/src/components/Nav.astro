@@ -22,7 +22,7 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
 ---
 {rail && (
   <aside class="rail" aria-label="Site">
-    <a href="/" class="r-logo wordmark" aria-label={`${site.name}, home`}><svg class="mark" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><g class="petals" fill="currentColor"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/><g transform="rotate(90 8 8)"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/></g><g transform="rotate(180 8 8)"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/></g><g transform="rotate(270 8 8)"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/></g></g></svg><span>{site.name}</span></a>
+    <a href="/" class="r-logo wordmark" aria-label={`${site.name}, home`}>Tosin</a>
     <nav aria-label="Main" class="r-main">
       {railLinks.map(l => <a href={l.href} data-spy={l.key} aria-current={l.cur ? 'page' : undefined}>{l.label}</a>)}
     </nav>
@@ -46,7 +46,7 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
 )}
 <header class={`nav ${rail ? 'with-rail' : ''}`} id="nav">
   <div class="wrap bar">
-    <a href="/" class="logo wordmark" aria-label={`${site.name}, home`}><svg class="mark" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><g class="petals" fill="currentColor"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/><g transform="rotate(90 8 8)"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/></g><g transform="rotate(180 8 8)"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/></g><g transform="rotate(270 8 8)"><path d="M8 7.3C10.95 6 10.48 3.2 8 .9C5.52 3.2 5.05 6 8 7.3Z"/></g></g></svg><span>{site.name}</span></a>
+    <a href="/" class="logo wordmark" aria-label={`${site.name}, home`}>Tosin</a>
     <div class="actions">
       {homeMode && (
         <div class="mode" role="group" aria-label="View mode">
@@ -171,10 +171,9 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
   .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; font-size: 18px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--coin); box-shadow: 0 0 0 3px color-mix(in oklab, var(--coin) 25%, transparent); transition: transform .4s var(--ease); }
   /* Wordmark (ref: Bill Guo): small uppercase mono name with a line icon; the arrows part slightly on hover */
-  .wordmark { font: 500 13px var(--f-mono) !important; letter-spacing: .06em !important; text-transform: uppercase; gap: 10px !important; color: var(--text); }
-  /* Mark: four pointed petals from adire textile patterns; turns 45° on hover */
-  .wordmark .mark .petals { transform-origin: 8px 8px; transition: transform .6s var(--ease); }
-  .wordmark:hover .mark .petals { transform: rotate(45deg); }
+  /* Wordmark: first name as a signature */
+  .wordmark { font: 400 34px/1 var(--f-sign) !important; letter-spacing: 0 !important; text-transform: none; color: var(--text); gap: 0 !important; padding: 6px 4px 0 0; transition: opacity .2s; }
+  .wordmark:hover { opacity: .7; }
   .actions { display: flex; align-items: center; gap: 10px; }
   .icon-btn { display: grid; place-items: center; appearance: none; background: none; border: 1.5px solid var(--line-strong); color: var(--text); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; transition: transform .4s var(--ease), background .2s; }
   .icon-btn:hover { background: color-mix(in oklab, var(--text) 6%, transparent); transform: rotate(180deg); }

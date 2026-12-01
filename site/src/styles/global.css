@@ -2,6 +2,7 @@
 @import '@fontsource-variable/newsreader';
 @import '@fontsource/geist-mono/400.css';
 @import '@fontsource/geist-mono/500.css';
+@import '@fontsource/mrs-saint-delafield/400.css';
 
 /* ───────── Tokens ─────────
    Light = "paper", Dark = "ink". Theme follows the system;
@@ -55,6 +56,7 @@
   --f-body: 'Instrument Sans Variable', system-ui, sans-serif;          /* body + UI */
   --f-serif: var(--f-display);
   --f-mono: 'Geist Mono', ui-monospace, monospace;
+  --f-sign: 'Mrs Saint Delafield', 'Snell Roundhand', cursive;  /* signature: wordmark + sign-offs */
 
   --gutter: clamp(16px, 4vw, 48px);
   --section: clamp(88px, 12vw, 168px); /* one generous rhythm between sections */
