@@ -48,7 +48,7 @@ const aeon = [
   { src: s('aeon-entry'), alt: 'Home screen with AI Trading Signals card', cap: 'Discovered in context, from home' },
   { src: s('aeon-detail'), alt: 'BTC/USDT signal detail with setup and reasoning', cap: 'Every signal shows its reasoning' },
   { src: s('aeon-position'), alt: 'Taking a position from a signal with leverage', cap: 'From insight to position in one step' },
-  { src: s('aeon-success'), alt: 'Trade accepted confirmation from signal', cap: 'Clear confirmation, with an undo' },
+  { src: s('aeon-success'), alt: 'Trade accepted confirmation from signal', cap: 'Clear confirmation before anything executes' },
 ];
 const contracts = [
   { src: s('ct-first'), alt: 'Futures first-time screen: Futures trading, for the rest of us', cap: '“Futures trading, for the rest of us”' },
@@ -212,10 +212,7 @@ const contracts = [
       <div class="d-decision" data-reveal>
         <h4 class="mono">Design principle</h4>
         <p class="big">Trust comes from the fine print</p>
-        {/* TODO (Tosin): 2–3 sentences on the honest-disclosure constraint:
-            what you chose to show, what you chose not to hide,
-            and how locked-funds (unbonding / deactivating) states were handled.
-            Wrap them in <p>…</p>. Nothing renders here until you add them. */}
+        <p>Staking is technical, so we broke it down and showed everything before anyone committed: the APY, the fees and the unbonding period, right in the flow. When funds were unbonding or deactivating, the app said in plain language when the period would end and when the money would be available, then nudged people once it was ready to claim.</p>
       </div>
     </div>
     <div class="wrap-bleed"><Screens shots={staking} label="Staking screens" /></div>
@@ -229,11 +226,7 @@ const contracts = [
       <div class="d-decision" data-reveal>
         <h4 class="mono">Design principle</h4>
         <p class="big">AI should explain, not just predict</p>
-        {/* TODO (Tosin): 2–3 sentences on the design decision:
-            why each signal shows its reasoning (setup, indicators, entry, stop loss, take profit)
-            rather than a bare buy/sell call, and why acting on a signal is one step,
-            with a confirmation and an undo.
-            Wrap them in <p>…</p>. Nothing renders here until you add them. */}
+        <p>Trading moves fast, so AEON does the heavy lifting in the background: each signal leads with what you need to act on, and the reasoning behind it (the setup and the indicators) is one tap away if you want it. Because it’s real money, accepting a signal never places a trade on its own. You fill in the details, review them and confirm before anything executes.</p>
       </div>
     </div>
     <div class="wrap-bleed"><Screens shots={aeon} label="AEON AI signal screens" /></div>
