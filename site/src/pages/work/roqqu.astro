@@ -229,10 +229,15 @@ const contracts = [
     <div class="wrap d-head">
       <p class="mono d-n">Chapter 07 · AEON</p>
       <h2>AI signals that show their working</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">The brief</h4><p>AEON scans the market every minute and turns high-probability setups into structured trading signals.</p></div>
-        <div><h4 class="mono">What I designed</h4><p>Entry points where traders already are (home, futures, contract detail). A tone of structure over hype. Signals that always show their reasoning: the setup, the indicators, entry, stop loss and take profit. One step from insight to position, with confirmation and an undo.</p></div>
-        <div><h4 class="mono">Design principle</h4><p class="big">AI should explain, not just predict</p></div>
+      <p class="d-intro">AEON scans the market every minute and turns high-probability setups into structured trading signals.</p>
+      <div class="d-decision" data-reveal>
+        <h4 class="mono">Design principle</h4>
+        <p class="big">AI should explain, not just predict</p>
+        {/* TODO (Tosin): 2–3 sentences on the design decision:
+            why each signal shows its reasoning (setup, indicators, entry, stop loss, take profit)
+            rather than a bare buy/sell call, and why acting on a signal is one step,
+            with a confirmation and an undo.
+            Wrap them in <p>…</p>. Nothing renders here until you add them. */}
       </div>
     </div>
     <div class="wrap-bleed"><Screens shots={aeon} label="AEON AI signal screens" /></div>
