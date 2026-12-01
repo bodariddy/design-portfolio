@@ -88,3 +88,4 @@
 | 2026-11-30 | Roqqu attribution clarified by Tosin: onboarding redesigned by Tosin in 2025 (a later version, for new compliance rules and expansion); Stocks and Contracts designed end to end by Tosin; Jaykay was design manager (review and oversight). Case study reworded to say so; role section now past tense | Tosin’s confirmation |
 | 2026-11-30 | EN1: Tosin designed the whole platform end to end, infotainment included; another designer (Jaykay) helped for ~2 months while Tosin was unavailable. Said so in the Context section; infotainment draft note removed | Tosin’s confirmation |
 | 2026-11-30 | Favicon = Tosin’s portrait, cropped to the face in a circle (ico + 32/192 PNG + apple-touch-icon); old SVG coin favicon removed | Tosin’s request |
+| 2026-12-01 | Site is live: all review notes removed from case studies and `DRAFT` set to false | Tosin: remove placeholders |

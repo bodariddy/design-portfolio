@@ -19,7 +19,7 @@ export const experience: [string, string, string, string][] = [
 ];
 
 // While true, <Draft> review notes are visible on the site. Set to false before launch.
-export const DRAFT = true;
+export const DRAFT = false;
 
 // Testimonials. Replace placeholders with real quotes; set placeholder: false when filled.
 export const testimonials = [
