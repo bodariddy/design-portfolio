@@ -1,6 +1,6 @@
 ---
 // Framed project cards with copy and metrics always visible.
-// One column, stacked vertically: unframed wide cover, then all text together beneath it:
+// Unframed covers, text grouped with each project (see layout sequence below):
 // name · outcome · years on one line, metrics + outlined tags on the next (refs: Bill Guo, Grain).
 import { featured as projects, others, hasPage } from '../data/projects';
 import { Image } from 'astro:assets';
@@ -38,9 +38,13 @@ const covers: Record<string, Cover> = {
   <div class="wrap">
     <ul class="cards" role="list" id="grid">
       {projects.map((p, i) => {
+        // Layout (ref: Bill Guo's sequence): full · pair (wide + narrow) · caption left / image right · image left / caption right.
+        // Beyond five projects the sequence repeats from the pair.
+        const seq = ['wide', 'narrow', 'cap-left', 'cap-right'];
+        const span = i === 0 ? 'full' : seq[(i - 1) % seq.length];
         const link = hasPage(p.slug);
         return (
-          <li class="card" style={`--world: var(${p.colour})`}>
+          <li class={`card ${span}`} style={`--world: var(${p.colour})`}>
             <a href={link ? `/work/${p.slug}` : '#work'} data-cursor={link ? 'View case study' : 'Case study soon'}>
               <div class="media cover-bg" style={`--m1:${p.mesh![0]};--m2:${p.mesh![1]};--m3:${p.mesh![2]}`}>
                 {(() => { const c = covers[p.slug]; return (
@@ -121,10 +125,10 @@ const covers: Record<string, Cover> = {
   .work { padding-block: clamp(64px, 9vw, 128px) 0; position: relative; }
   .work-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: clamp(24px, 3vw, 40px); flex-wrap: wrap; }
   .work-head .mono { margin: 0 0 .6em; }
-  .work-head h2 { margin: 0; font-size: clamp(48px, 9vw, 136px); line-height: .88; letter-spacing: -.055em; font-weight: 800; }
+  .work-head h2 { margin: 0; font-size: clamp(48px, 9vw, 136px); line-height: .88; letter-spacing: -.055em; font-weight: 500; }
   .work-head .serif { font-weight: 400; letter-spacing: -.025em; }
 
-  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(72px, 9vw, 128px); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(72px, 9vw, 128px) clamp(20px, 2.4vw, 36px); }
 
   /* Project row (refs: Grain header line, Bill Guo unframed cover + outlined tags) */
   .card a { display: flex; flex-direction: column; gap: 18px; text-decoration: none; color: inherit; }
@@ -134,7 +138,7 @@ const covers: Record<string, Cover> = {
   .c-name { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
   .c-meta { font-size: 11px; white-space: nowrap; }
   .c-story { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: clamp(28px, 3.1vw, 46px); line-height: 1.1; letter-spacing: -.01em; max-width: 34ch; text-wrap: balance; hyphens: none; }
-  .media { position: relative; overflow: hidden; border-radius: 20px; transition: transform .6s var(--ease), box-shadow .6s var(--ease); aspect-ratio: 16 / 10.5; isolation: isolate;
+  .media { position: relative; overflow: hidden; border-radius: 6px; transition: transform .6s var(--ease), box-shadow .6s var(--ease); aspect-ratio: 16 / 10.5; isolation: isolate;
 }
   .media::before { /* grain + soft vignette for depth */
     content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: overlay;
@@ -180,6 +184,29 @@ const covers: Record<string, Cover> = {
   .go span { display: inline-block; transition: transform .3s var(--ease); }
   @media (hover: none) { .go { display: inline; } }
 
+  .card { grid-column: 1 / -1; }
+  @media (min-width: 900px) {
+    /* Pair: 7/5 columns, covers share one height so the row lines up */
+    .card.wide { grid-column: span 7; }
+    .card.narrow { grid-column: span 5; }
+    .card.wide .media, .card.narrow .media { aspect-ratio: auto !important; height: clamp(340px, 32vw, 500px); }
+    .card.wide .ph { width: 30% !important; } .card.narrow .ph { width: 40% !important; }
+    .card.wide .win, .card.narrow .win { left: 8% !important; right: 8% !important; }
+    .card.wide .float, .card.narrow .float { left: 7% !important; right: 7% !important; }
+    .card.wide .c-story, .card.narrow .c-story { font-size: clamp(24px, 2.2vw, 34px); }
+    /* Side caption: text column beside a large image, bottom-aligned */
+    .card.cap-left a, .card.cap-right a { display: grid; align-items: end; column-gap: clamp(20px, 2.4vw, 36px); }
+    .card.cap-left a { grid-template-columns: minmax(0, 3.2fr) minmax(0, 6.8fr); }
+    .card.cap-right a { grid-template-columns: minmax(0, 6.8fr) minmax(0, 3.2fr); }
+    .card.cap-left .media { order: 2; }
+    .card.cap-left .c-text { order: 1; text-align: right; align-items: flex-end; }
+    .card.cap-left .c-head, .card.cap-right .c-head { flex-direction: column; align-items: inherit; gap: 4px; }
+    .card.cap-left .c-foot, .card.cap-right .c-foot { flex-direction: column; align-items: inherit; }
+    .card.cap-left .c-tags { justify-content: flex-end; }
+    .card.cap-left .media, .card.cap-right .media { aspect-ratio: 16 / 10 !important; }
+    .card.cap-left .ph, .card.cap-right .ph { width: 24% !important; }
+    .card.cap-left .c-story, .card.cap-right .c-story { font-size: clamp(26px, 2.4vw, 38px); }
+  }
   /* Desktop: wide cover, devices scaled to its height */
   @media (min-width: 900px) {
     .media { aspect-ratio: 16 / 8; }
@@ -190,7 +217,6 @@ const covers: Record<string, Cover> = {
   }
 
   @media (hover: hover) {
-    .card a:hover .media { transform: translateY(-4px); box-shadow: 0 30px 50px -34px rgba(0,0,0,.4); }
     .card a:hover .ph-front { transform: translateX(-12%) rotate(3deg) translateY(-8px); }
     .card a:hover .ph-back { transform: translateX(-96%) rotate(-10deg); }
     .card a:hover .win, .card a:hover .float { transform: rotate(0deg) translateY(-6px); }
@@ -212,7 +238,7 @@ const covers: Record<string, Cover> = {
   .others a { display: grid; grid-template-columns: 16px 160px 1fr auto 110px 24px; gap: 18px; align-items: center; padding: 22px 0; text-decoration: none; transition: padding .35s var(--ease), background .35s; }
   .others a:hover { padding-left: 14px; background: linear-gradient(90deg, color-mix(in oklab, var(--world) 12%, transparent), transparent 70%); }
   .o-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--world); }
-  .o-name { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.035em; }
+  .o-name { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.035em; }
   .o-line { color: var(--muted); font-size: 16px; }
   .o-metric { background: color-mix(in oklab, var(--world) 16%, transparent); padding: 4px 9px; border-radius: 6px; text-transform: none; letter-spacing: 0; font-size: 12.5px; white-space: nowrap; }
   .o-years { text-align: right; }

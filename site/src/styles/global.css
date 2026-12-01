@@ -1,8 +1,7 @@
-@import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/instrument-sans';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
 
 /* ───────── Tokens ─────────
    Light = "paper", Dark = "ink". Theme follows the system;
@@ -52,10 +51,10 @@
      tinted base, soft glow behind the device, pale top corner, deeper opposite corner. */
   --cv-base: #ece6dd; --cv-hi: #fbf8f3; --cv-lo: #cfc5b8; --cv-vig: rgba(60,45,25,.08);
   --cv-tint: 16%; --cv-glow: 42%; --cv-corner: 24%; --cv-deep: 34%;
-  --f-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;  /* headlines + project names */
+  --f-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;  /* headlines + statements: one upright serif (ref: Bill Guo) */
   --f-body: 'Instrument Sans Variable', system-ui, sans-serif;          /* body + UI */
-  --f-serif: 'Instrument Serif', Georgia, serif;
-  --f-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --f-serif: var(--f-display);
+  --f-mono: 'Geist Mono', ui-monospace, monospace;
 
   --gutter: clamp(16px, 4vw, 48px);
   --section: clamp(88px, 12vw, 168px); /* one generous rhythm between sections */
@@ -150,7 +149,8 @@ body::after {
   60% { transform: translate(7%, 0); } 70% { transform: translate(0, 8%); } 80% { transform: translate(-6%, -3%); } 90% { transform: translate(5%, 6%); }
 }
 h1, h2, h3 { text-wrap: balance; }
-h1, h2 { font-family: var(--f-display); }
+/* Headlines speak in one voice: upright, regular weight, gently tracked */
+h1, h2 { font-family: var(--f-display); font-weight: 400 !important; letter-spacing: -.025em !important; line-height: 1.04 !important; font-optical-sizing: auto; }
 p, li, dd { text-wrap: pretty; }
 .num, [data-count] { font-variant-numeric: tabular-nums; }
 
@@ -173,7 +173,7 @@ a { color: inherit; }
 img { max-width: 100%; display: block; }
 
 .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
-.serif { font-family: var(--f-serif); font-weight: 400; font-style: italic; letter-spacing: 0; }
+.serif { font-family: var(--f-serif); font-weight: 400; font-style: normal; letter-spacing: inherit; }
 .muted { color: var(--muted); }
 /* Live clocks are filled in by script; until then (or with JS off) the clock and its separators stay hidden */
 .clock-line:has(> [data-lagos-clock]:empty), .clock-line:has(> #clock:empty) { display: none; }
