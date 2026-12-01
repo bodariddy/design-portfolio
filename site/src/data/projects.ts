@@ -29,13 +29,13 @@ export const projects: Project[] = [
     years: '2023 – 2026',
     colour: '--w-roqqu',
     metrics: [
-      { value: '+22%', label: 'onboarding → first trade' },
-      { value: '+18%', label: 'trade completion' },
+      { value: '+22%', label: 'onboarding → first transaction' },
+      { value: '+18%', label: 'successful trade completion' },
     ],
     receipt: [
-      ['KYC COMPLETION', '40→65%'],
-      ['FIRST TRADE', '+22%'],
-      ['TRADE COMPLETION', '+18%'],
+      ['KYC COMPLETION', '40% → 65%'],
+      ['ONBOARDING → FIRST TRANSACTION', '+22%'],
+      ['SUCCESSFUL TRADE COMPLETION', '+18%'],
       ['QASH TXNS / YR1', '101,045'],
     ],
   },
