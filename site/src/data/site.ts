@@ -15,7 +15,7 @@ export const experience: [string, string, string, string][] = [
   ['2022 — 2023', 'Glover', 'Senior Product Designer', '+30% revenue'],
   ['2021 — 2022', 'Clink', 'Co-founder & Product Designer · Contract', '+20% conversion'],
   ['2021 — 2022', 'STEMuli · US', 'Product Designer · Contract', '+25% retention'],
-  ['2019 — 2021', 'Sterling Bank · Edubanc', 'Product Designer · Contract', '₦45M+ processed'],
+  ['2019 — 2021', 'Sterling Bank · Edubanc', 'Product Designer · Contract', 'NGN 45M+ in transactions'],
 ];
 
 // While true, <Draft> review notes are visible on the site. Set to false before launch.

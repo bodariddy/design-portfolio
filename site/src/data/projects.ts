@@ -156,10 +156,10 @@ export const projects: Project[] = [
     years: '2019 – 2021',
     colour: '--w-edubanc',
     metrics: [
-      { value: '₦45M+', label: 'in transactions' },
+      { value: 'NGN 45M+', label: 'in transactions' },
       { value: '1,000+', label: 'schools onboarded' },
     ],
-    receipt: [['VOLUME', '₦45M+'], ['SCHOOLS', '1,000+'], ['USERS', '4,000+']],
+    receipt: [['VOLUME', 'NGN 45M+'], ['SCHOOLS', '1,000+'], ['USERS', '4,000+']],
   },
   {
     slug: 'stemuli',
