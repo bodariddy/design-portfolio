@@ -4,18 +4,20 @@
 // Height is capped so nothing stretches: the stage never exceeds ~72vh / 760px.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { kind: 'phone' | 'browser'; screens: ImageMetadata[]; url?: string; label: string }
-const { kind, screens, url = '', label } = Astro.props;
+type Shot = ImageMetadata | { src: ImageMetadata; alt: string };
+interface Props { kind: 'phone' | 'browser'; screens: Shot[]; url?: string; label: string }
+const { kind, screens: raw, url = '', label } = Astro.props;
+const screens = raw.map(x => ('src' in x && 'alt' in x) ? x : { src: x as ImageMetadata, alt: '' });
 ---
-<div class={`stage stage-${kind}`} data-stage aria-label={label} role="img">
+<div class={`stage stage-${kind}`} data-stage aria-label={label} role="group">
   <div class="plinth" aria-hidden="true"></div>
   <div class="rig">
     {kind === 'phone' ? (
       <div class="iphone">
         <span class="sb b1"></span><span class="sb b2"></span><span class="sb b3"></span><span class="sb b4"></span>
         <div class="glass">
-          {screens.map((src, i) => (
-            <Image class={i === 0 ? 'on' : ''} src={src} alt="" widths={[390, 780]} sizes="340px" loading={i === 0 ? 'eager' : 'lazy'} />
+          {screens.map(({ src, alt }, i) => (
+            <Image class={i === 0 ? 'on' : ''} src={src} alt={alt} widths={[390, 780]} sizes="340px" loading={i === 0 ? 'eager' : 'lazy'} />
           ))}
           <span class="island"></span>
           <span class="glare"></span>
@@ -25,8 +27,8 @@ const { kind, screens, url = '', label } = Astro.props;
       <div class="browser">
         <div class="chrome"><i></i><i></i><i></i><span class="url mono">{url}</span></div>
         <div class="viewport">
-          {screens.map((src, i) => (
-            <Image class={i === 0 ? 'on' : ''} src={src} alt="" widths={[900, 1600]} sizes="(max-width: 900px) 90vw, 880px" loading={i === 0 ? 'eager' : 'lazy'} />
+          {screens.map(({ src, alt }, i) => (
+            <Image class={i === 0 ? 'on' : ''} src={src} alt={alt} widths={[900, 1600]} sizes="(max-width: 900px) 90vw, 880px" loading={i === 0 ? 'eager' : 'lazy'} />
           ))}
           <span class="glare"></span>
         </div>

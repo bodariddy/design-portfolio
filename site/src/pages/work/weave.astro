@@ -40,7 +40,7 @@ const collect = [
   ]}
   hero={s('landing')}
   heroAlt="Weave landing page: Money the whole group can see"
-  stage={{ kind: 'phone', screens: [s('home'), s('purse'), s('review'), s('pool-goal'), s('activity')] }}
+  stage={{ kind: 'phone', screens: [{ src: s('home'), alt: 'Weave home showing a group Purse called Harmony Court, with members and the purse balance' }, { src: s('purse'), alt: 'Harmony Court Purse: balance, the General pool with fund, pay a bill and pay out, and its own account number' }, { src: s('review'), alt: 'Review payment for a gate repair: payee, pool, the attached quote, and 0 of 2 signatory approvals' }, { src: s('pool-goal'), alt: 'A pool goal to fix the estate road: progress towards the target and a list of contributors' }, { src: s('activity'), alt: 'History of group payments in and out, filterable by purse and pool' }] }}
   tldr={{
     problem: 'Group money in Nigeria usually lives in one person’s personal account: estate dues, family contributions, club funds. Nobody else can see the balance, and every payment depends on trusting that one person.',
     did: 'I designed Weave end to end: Purses (shared accounts with their own account numbers), pools for different purposes, collections, multi-signatory approvals, bill payments and payouts, plus the brand, the design system and the store screenshots.',

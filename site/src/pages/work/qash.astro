@@ -50,7 +50,7 @@ const cards = [
   ]}
   hero={s('store-0')}
   heroAlt="Qash app screens: home, accounts, swap and cards"
-  stage={{ kind: 'phone', screens: [s('home'), s('home-gbp'), s('accounts'), s('swap'), s('card'), s('bills')] }}
+  stage={{ kind: 'phone', screens: [{ src: s('home'), alt: 'Qash home in naira: balance, add and send money, quick actions for swap, airtime and data, and recent transactions' }, { src: s('home-gbp'), alt: 'Qash home themed for pounds: the same layout recoloured, with transactions and frequent transfers' }, { src: s('accounts'), alt: 'Accounts screen with a card for each currency: naira and US dollar balances, and cedi, shilling and other accounts to add' }, { src: s('swap'), alt: 'Swap money from naira to pounds, with the fee and exchange rate shown before you continue' }, { src: s('card'), alt: 'Virtual card for subscriptions with fund, edit, freeze and settings, card details and recent card transactions' }, { src: s('bills'), alt: 'Bills screen with total active bills, bill types to pay, and recurring payments with their renewal dates' }] }}
   tldr={{
     problem: 'Africans paying abroad, or getting paid from abroad, juggle banks, FX dealers and cards that get declined. Every hop adds fees, delay and doubt, and most money apps only speak one currency.',
     did: 'I designed Qash first as the fiat layer inside Roqqu, then co-designed the standalone app with one other designer: passkey and face-verified onboarding, multi-currency accounts, swaps, virtual cards, recurring bills, rewards and currency themes.',
