@@ -78,3 +78,4 @@
 .case-body .d-decision h4 { margin: 0 0 8px; color: var(--muted); }
 .case-body .d-decision .big { margin: 0 0 14px; }
 .case-body .d-decision p:not(.big) { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0 0 1em; }
+.case-body .kpi-src { color: var(--muted); font-size: 14px; margin: 10px 0 0; }

@@ -40,17 +40,12 @@ const stocks = [
   { src: s('stocks-pnl'), alt: 'Apple position profit and loss screen', cap: 'Position P&L across timeframes' },
 ];
 const staking = [
-  { src: s('stake-empty'), alt: 'Staking dashboard with no assets and popular coins to stake', cap: 'Empty state that teaches, then sells' },
   { src: s('stake-learn'), alt: 'How staking works explainer', cap: 'How it works, including the honest parts' },
-  { src: s('stake-calc'), alt: 'Return calculator for staking', cap: 'Return calculator before any commitment' },
   { src: s('stake-confirm'), alt: 'Preview stake with APY, payout frequency, unstaking period and fees', cap: 'Preview: APY, payouts, unbonding, fees' },
-  { src: s('stake-success'), alt: 'Staking initiated confirmation', cap: 'What happens next, in plain words' },
-  { src: s('stake-dashboard'), alt: 'Staking dashboard with total staked value and positions', cap: 'Positions and rewards at a glance' },
   { src: s('stake-positions'), alt: 'Your positions list with active, deactivating and withdrawable tabs', cap: 'Every stake state made visible' },
 ];
 const aeon = [
   { src: s('aeon-entry'), alt: 'Home screen with AI Trading Signals card', cap: 'Discovered in context, from home' },
-  { src: s('aeon-intro'), alt: 'Trade with structured AI intelligence intro', cap: 'Positioned as structure, not hype' },
   { src: s('aeon-detail'), alt: 'BTC/USDT signal detail with setup and reasoning', cap: 'Every signal shows its reasoning' },
   { src: s('aeon-position'), alt: 'Taking a position from a signal with leverage', cap: 'From insight to position in one step' },
   { src: s('aeon-success'), alt: 'Trade accepted confirmation from signal', cap: 'Clear confirmation, with an undo' },
@@ -80,11 +75,11 @@ const contracts = [
   ]}
   hero={s('hero-mockup')}
   heroAlt="Two Roqqu app screens on phones, showing the home balance and wallet"
-  stage={{ kind: 'phone', screens: [s('home'), s('kyc-start'), s('send-confirm'), s('stocks-home'), s('aeon-detail'), s('stake-dashboard')] }}
   tldr={{
     problem: 'New users were dropping out of a long, confusing KYC, and existing users were nervous about moving money. One wrong network or one unclear status and trust was gone, and the support queue grew.',
     did: 'First I fixed the foundations where trust is won or lost: identity verification, sending and tracking crypto, fiat in and out with Qash, and self-serve tools. Then I designed the new products that turned Roqqu into a multi-asset platform: tokenised Stocks, non-custodial Staking, AEON AI signals and perpetual Contracts.',
   }}
+  resultsNote="Product-wide results, from design, product, engineering and marketing together."
   results={[
     { value: '+22%', label: 'onboarding → first transaction' },
     { value: '+18%', label: 'successful trade completion' },
@@ -203,7 +198,7 @@ const contracts = [
         <div><h4 class="mono">What I designed</h4><p>A mode switcher that keeps Crypto, Qash, Web3 and Stocks separate but one tap apart. An intro that explains tokenised assets and answers the obvious questions (“Do I really own it?”) before the first buy. Fiat-amount buying, stock detail with financials and news, a dividends dashboard and a shareable first-stock milestone.</p></div>
         <div><h4 class="mono">Design principle</h4><p class="big">Explain before you sell</p></div>
       </div>
-      <ul class="kpis" role="list"><li><b>20,000+</b><span>customers have bought stocks</span></li><li><b>2</b><span>markets: Nigerian and US equities</span></li></ul>
+      <ul class="kpis" role="list"><li><b>20,000+</b><span>customers have bought stocks</span></li></ul>
     </div>
     <div class="wrap-bleed"><Screens shots={stocks} label="Stocks and commodities screens" /></div>
   </section>
@@ -253,30 +248,12 @@ const contracts = [
         <div><h4 class="mono">Design principle</h4><p class="big">Make risk impossible to miss</p></div>
       </div>
       <ul class="kpis" role="list"><li><b>NGN 12B+</b><span>traded in the first 100 days (~$8M)</span></li><li><b>33,000+</b><span>traders</span></li><li><b>25,000+</b><span>orders across 56 assets</span></li></ul>
+      <p class="kpi-src">Roqqu’s figures.</p>
     </div>
     <div class="wrap-bleed"><Screens shots={contracts} label="Contracts futures trading screens" /></div>
   </section>
 
   <InteractionWall />
-
-  <section class="wrap sec">
-    <p class="side mono">Results</p>
-    <div class="txt" data-reveal>
-      <table class="rtable">
-        <tbody>
-          <tr><th>Onboarding → first transaction</th><td>+22%</td></tr>
-          <tr><th>Successful trade completion</th><td>+18%</td></tr>
-          <tr><th>KYC completion</th><td>40% → 65%</td></tr>
-          <tr><th>Daily active users</th><td>+45%</td></tr>
-          <tr><th>Support tickets</th><td>−30%</td></tr>
-          <tr><th>Qash transactions, year one</th><td>101,045</td></tr>
-          <tr><th>Contracts, first 100 days</th><td>NGN 12B+ traded · 33,000+ traders · 25,000+ orders</td></tr>
-          <tr><th>Customers who have bought stocks</th><td>20,000+</td></tr>
-        </tbody>
-      </table>
-      <p class="muted" style="font-size:15px">Product-wide results, from design, product, engineering and marketing together.</p>
-    </div>
-  </section>
 
   <section class="wrap sec">
     <p class="side mono">Reflection</p>
