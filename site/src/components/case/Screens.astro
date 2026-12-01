@@ -1,15 +1,20 @@
 ---
-// A horizontal strip of phone screens. Drag/scroll on desktop, swipe on mobile.
+// A horizontal strip of frameless screens, all at one phone height for a clean row.
+// Taller screens are cropped at phone height and fade into their own colour; shorter ones sit at the top
+// on their own background colour, so nothing is stretched or side-cropped. Colours: data/screen-tones.json.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import tones from '../../data/screen-tones.json';
 interface Props { shots: { src: ImageMetadata; alt: string; cap?: string }[]; label: string }
 const { shots, label } = Astro.props;
+const PHONE = 844 / 390;
+const toneOf = (src: ImageMetadata) => { const name = src.src.split('/').pop()!.split('.')[0]; return (tones as Record<string, string>)[`${name}-${src.width}x${src.height}`]; };
 ---
 <figure class="strip" aria-label={label}>
   <div class="track" tabindex="0">
     {shots.map((s, i) => (
       <div class="shot">
-        <div class="phone iph"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><Image src={s.src} alt={s.alt} widths={[300, 520]} sizes="260px" loading="lazy" /></div>
+        <div class:list={['screen', { long: s.src.height / s.src.width > PHONE * 1.01 }]} style={toneOf(s.src) ? `--fade:${toneOf(s.src)}` : undefined}><Image src={s.src} alt={s.alt} widths={[300, 520]} sizes="260px" loading="lazy" /></div>
         {s.cap && <figcaption class="mono"><span>{String(i + 1).padStart(2, '0')}</span>{s.cap}</figcaption>}
       </div>
     ))}
@@ -21,8 +26,13 @@ const { shots, label } = Astro.props;
   .track { display: flex; gap: clamp(14px, 2vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 22px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; overscroll-behavior-x: contain; }
   .track:focus-visible { outline-offset: 6px; }
   .shot { flex: 0 0 clamp(200px, 19vw, 260px); scroll-snap-align: start; }
-  .phone { transition: transform .5s var(--ease); } /* frame: .iph in global.css */
-  .shot:hover .phone { transform: translateY(-6px); }
+  .screen { position: relative; overflow: hidden; border-radius: 22px; background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), 0 1px 0 rgba(255,255,255,.4), 0 22px 36px -24px rgba(0,0,0,.45); transition: transform .5s var(--ease); }
+  .screen { aspect-ratio: 390 / 844; background: var(--fade, #fff); }
+  .screen :global(img) { display: block; width: 100%; height: auto; }
+  .screen.long :global(img) { height: 100%; object-fit: cover; object-position: top; }
+  .screen.long::after { content: ''; position: absolute; inset: auto 0 0; height: 16%; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--fade, #fff) 92%); }
+  .shot:hover .screen { transform: translateY(-6px); }
   figcaption { display: flex; gap: 8px; margin-top: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-size: 12px; line-height: 1.4; }
   figcaption span { color: var(--text); }
 </style>
