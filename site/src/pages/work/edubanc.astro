@@ -1,9 +1,24 @@
 ---
 import Case from '../../layouts/Case.astro';
 import { Image } from 'astro:assets';
+import Screens from '../../components/case/Screens.astro';
 
 const img = import.meta.glob<{ default: ImageMetadata }>('../../assets/work/edubanc/*.webp', { eager: true });
 const s = (n: string) => img[`../../assets/work/edubanc/${n}.webp`].default;
+const loanA = [
+  { src: s('la1'), alt: 'Loan application: are you a salary earner? Yes or no', cap: 'Are you a salary earner?' },
+  { src: s('la2'), alt: 'Loan application: enter your monthly salary in naira', cap: 'Monthly salary' },
+  { src: s('la3'), alt: 'Loan application: enter your business type', cap: 'Business type' },
+  { src: s('la4'), alt: 'Loan application: how often have you changed jobs in the last five years', cap: 'Job history' },
+  { src: s('la5'), alt: 'Loan application: marital status', cap: 'Marital status' },
+];
+const loanB = [
+  { src: s('lb1'), alt: 'Loan application: choose the programme you are applying for, BBA or MBA', cap: 'Choose a programme' },
+  { src: s('lb2'), alt: 'Loan application with MBA selected', cap: 'Programme selected' },
+  { src: s('lb3'), alt: 'Choose a repayment duration, with loan tenor, monthly and total repayment shown', cap: 'Repayment plan' },
+  { src: s('lb4'), alt: 'Credit eligibility: account number, bank, and a notice about the bank statement charge', cap: 'Credit eligibility' },
+  { src: s('lb5'), alt: 'Loan approved: congratulations screen with the fee, tenor, interest rate and repayment dates', cap: 'Approved' },
+];
 ---
 <Case
   slug="edubanc"
@@ -65,8 +80,8 @@ const s = (n: string) => img[`../../assets/work/edubanc/${n}.webp`].default;
         <div><h4 class="mono">Decision</h4><p>Present one field at a time, so people are never overwhelmed from the start. Information is gathered bit by bit until the application is complete.</p></div>
       </div>
     </div>
-    <div class="wrap wide" data-reveal><Image src={s('loan-1')} alt="Loan application steps, part one" widths={[900, 1600]} sizes="(max-width: 1440px) 94vw, 1360px" /></div>
-    <div class="wrap wide" data-reveal><Image src={s('loan-2')} alt="Loan application steps, part two" widths={[900, 1600]} sizes="(max-width: 1440px) 94vw, 1360px" /></div>
+    <div class="wrap-bleed"><Screens shots={loanA} label="Loan application questions, one per screen" /></div>
+    <div class="wrap-bleed"><Screens shots={loanB} label="Programme, repayment, eligibility and approval screens" /></div>
   </section>
 
   <section class="decision">
@@ -80,8 +95,8 @@ const s = (n: string) => img[`../../assets/work/edubanc/${n}.webp`].default;
       </div>
     </div>
     <div class="wrap duo" data-reveal>
-      <Image src={s('web')} alt="Edubanc website" widths={[700, 1200]} sizes="(max-width: 900px) 94vw, 46vw" />
-      <Image src={s('admin')} alt="Edubanc school admin portal" widths={[700, 1200]} sizes="(max-width: 900px) 94vw, 46vw" />
+      <div class="bframe"><div class="bbar"><i></i><i></i><i></i></div><Image src={s('web')} alt="Edubanc website homepage: To help improve education for everyone, with BBA and MBA payment plans" widths={[700, 1200]} sizes="(max-width: 900px) 94vw, 46vw" /></div>
+      <div class="bframe"><div class="bbar"><i></i><i></i><i></i></div><Image src={s('admin')} alt="EduPay dashboard: current loan overview, repayment progress at 72% and next repayment" widths={[700, 1200]} sizes="(max-width: 900px) 94vw, 46vw" /></div>
     </div>
   </section>
 

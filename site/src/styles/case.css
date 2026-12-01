@@ -79,3 +79,7 @@
 .case-body .d-decision .big { margin: 0 0 14px; }
 .case-body .d-decision p:not(.big) { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0 0 1em; }
 .case-body .kpi-src { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+.case-body .bframe { border-radius: 10px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), 0 24px 40px -24px rgba(0,0,0,.4); }
+.case-body .bframe .bbar { height: 22px; display: flex; gap: 5px; align-items: center; padding: 0 10px; background: #ece9e4; }
+.case-body .bframe .bbar i { width: 7px; height: 7px; border-radius: 50%; background: #c9c3ba; }
+.case-body .duo .bframe img { border-radius: 0 !important; box-shadow: none !important; filter: none !important; }

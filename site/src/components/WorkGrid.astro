@@ -50,8 +50,8 @@ const covers: Record<string, Cover> = {
                 {(() => { const c = covers[p.slug]; return (
                   c.kind === 'phones' ? (
                     <div class="phones">
-                      {c.back && <div class="ph ph-back"><Image src={c.back} alt="" widths={[300, 520]} sizes="200px" loading="lazy" /></div>}
-                      <div class="ph ph-front"><Image src={c.front} alt="" widths={[300, 520]} sizes="220px" loading={i < 2 ? 'eager' : 'lazy'} /></div>
+                      {c.back && <div class="ph ph-back iph"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><Image src={c.back} alt="" widths={[300, 520]} sizes="200px" loading="lazy" /></div>}
+                      <div class="ph ph-front iph"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><Image src={c.front} alt="" widths={[300, 520]} sizes="220px" loading={i < 2 ? 'eager' : 'lazy'} /></div>
                     </div>
                   ) : c.kind === 'browser' ? (
                     <div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="mono">{c.url}</span></div><Image src={c.img} alt="" widths={[600, 1000]} sizes="(max-width: 900px) 80vw, 56vw" loading={i < 2 ? 'eager' : 'lazy'} /></div>
@@ -147,10 +147,7 @@ const covers: Record<string, Cover> = {
 
   /* Two phones, overlapped and angled */
   .phones { position: absolute; inset: 0; z-index: 1; }
-  .ph { position: absolute; width: 27%; aspect-ratio: 390 / 844; border-radius: 13% / 6%; padding: .8%;
-    background: linear-gradient(140deg, #d4d4d9 0%, #5a5a5f 14%, #232326 40%, #1a1a1d 62%, #9a9aa0 92%);
-    box-shadow: 0 30px 50px -18px rgba(0,0,0,.5), 0 10px 18px -10px rgba(0,0,0,.35); transition: transform .9s var(--ease); }
-  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 12% / 5.5%; border: 3px solid #000; background: #000; }
+  .ph { position: absolute; width: 27%; transition: transform .9s var(--ease); } /* frame: .iph in global.css */
   .ph-front { left: 50%; top: 13%; transform: translateX(-12%) rotate(6deg); z-index: 2; }
   .ph-back { left: 50%; top: 20%; transform: translateX(-92%) rotate(-7deg); opacity: .96; }
 

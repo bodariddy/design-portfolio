@@ -84,11 +84,11 @@ const screens = raw.map(x => ('src' in x && 'alt' in x) ? x : { src: x as ImageM
     transform: rotateX(calc((1 - var(--p)) * 26deg)) rotateZ(calc((1 - var(--p)) * -16deg)) translateY(calc((1 - var(--p)) * 30px)) scale(calc(.92 + var(--p) * .08));
     transition: transform .2s linear; }
 
-  /* iPhone: thin titanium rim, black bezel, slim buttons, island, glare */
+  /* iPhone: black glass body, rim highlight, slim buttons, island, glare */
   .iphone { position: relative; height: 84%; aspect-ratio: 9 / 19.4; border-radius: 14.5% / 6.8%; padding: 1.1%;
-    background: linear-gradient(140deg, #c9c9ce 0%, #5a5a5f 12%, #2a2a2d 30%, #1c1c1f 55%, #3a3a3e 75%, #b4b4ba 92%, #6a6a70 100%);
-    box-shadow: 0 50px 80px -30px rgba(0,0,0,.65), 0 20px 30px -20px rgba(0,0,0,.5); }
-  .sb { position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #8d8d93, #3a3a3e); }
+    background: #060607;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 2.5px #19191b, 0 50px 80px -30px rgba(0,0,0,.65), 0 20px 30px -20px rgba(0,0,0,.5); }
+  .sb { position: absolute; width: 2px; border-radius: 2px; background: #26262a; }
   .b1 { left: -2px; top: 16%; height: 3.5%; } .b2 { left: -2px; top: 23%; height: 6.5%; } .b3 { left: -2px; top: 31.5%; height: 6.5%; } .b4 { right: -2px; top: 25%; height: 10%; }
   .glass { position: relative; height: 100%; border-radius: 13.6% / 6.3%; overflow: hidden; background: #000; padding: 3.2%; }
   .glass::before { content: ''; position: absolute; inset: 3.2%; border-radius: 11% / 5.2%; background: #000; }
