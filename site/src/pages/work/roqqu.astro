@@ -212,10 +212,14 @@ const contracts = [
     <div class="wrap d-head">
       <p class="mono d-n">Chapter 06 · Staking</p>
       <h2>Earning on what you hold, honestly</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">The brief</h4><p>Non-custodial staking from the Web3 wallet (ETH, SOL, POL and more), with validation by Everstake.</p></div>
-        <div><h4 class="mono">What I designed</h4><p>A return calculator before any commitment. A preview that puts APY, payout frequency, unbonding period and fees side by side. A “How it works” that’s upfront about the trade-offs: APY is variable, unbonding takes days, rewards aren’t guaranteed. Every stake state (active, deactivating, withdrawable) is made visible.</p></div>
-        <div><h4 class="mono">Design principle</h4><p class="big">Trust comes from the fine print</p></div>
+      <p class="d-intro">Non-custodial staking from the Web3 wallet (ETH, SOL, POL and more), with validation by Everstake.</p>
+      <div class="d-decision" data-reveal>
+        <h4 class="mono">Design principle</h4>
+        <p class="big">Trust comes from the fine print</p>
+        {/* TODO (Tosin): 2–3 sentences on the honest-disclosure constraint:
+            what you chose to show, what you chose not to hide,
+            and how locked-funds (unbonding / deactivating) states were handled.
+            Wrap them in <p>…</p>. Nothing renders here until you add them. */}
       </div>
     </div>
     <div class="wrap-bleed"><Screens shots={staking} label="Staking screens" /></div>
