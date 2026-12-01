@@ -75,7 +75,7 @@ export const projects: Project[] = [
       { value: '10 → 3', label: 'post-launch fixes per release' },
     ],
     receipt: [
-      ['PRODUCTS', '7'],
+      ['PRODUCTS', '6'],
       ['DESIGN SYSTEM', 'NEW'],
       ['SURFACES', '3'],
       ['PLATFORMS', 'WEB/APP'],
