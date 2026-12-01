@@ -205,7 +205,8 @@ const notes = [
     const pts = new Map(); let moved = 0, last = null, pinch = null;
     vp.addEventListener('pointerdown', e => {
       if (e.target.closest('.pos, button, input')) return; // let the terminal keys work
-      vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; last = [e.clientX, e.clientY]; cancelAnimationFrame(anim);
+      // Don't capture yet: capturing on press makes Chrome send the click to the canvas instead of the card or button
+      pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; last = [e.clientX, e.clientY]; cancelAnimationFrame(anim);
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s }; }
       vp.classList.add('grabbing');
     });
@@ -218,6 +219,7 @@ const notes = [
       }
       const dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY];
       moved += Math.abs(dx) + Math.abs(dy); x += dx; y += dy; apply();
+      if (moved > 6 && !vp.hasPointerCapture(e.pointerId)) vp.setPointerCapture(e.pointerId); // a real drag: keep tracking it
     });
     const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) vp.classList.remove('grabbing'); };
     vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
