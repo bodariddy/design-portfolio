@@ -60,7 +60,7 @@
 
   --gutter: clamp(16px, 4vw, 48px);
   --section: clamp(88px, 12vw, 168px); /* one generous rhythm between sections */
-  --rail: 240px;
+  --rail: 0px; /* side rail retired; kept so older offsets resolve to 0 */
   --ease: cubic-bezier(.2, .7, .1, 1);
   color-scheme: light;
 }

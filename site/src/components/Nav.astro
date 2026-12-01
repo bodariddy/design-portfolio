@@ -1,5 +1,6 @@
 ---
-// Minimal bar (logo · theme · Get in touch · Menu). All links live in a full-screen menu.
+// Desktop (≥900px): signature + floating pill (Work · About | CV · theme), always visible.
+// Smaller screens: signature + theme + Menu bar with a full-screen menu.
 import { site } from '../data/site';
 import { featured } from '../data/projects';
 interface Props { rail?: boolean }
@@ -21,28 +22,16 @@ const railLinks = [
 const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWith(m));
 ---
 {rail && (
-  <aside class="rail" aria-label="Site">
-    <a href="/" class="r-logo wordmark" aria-label={`${site.name}, home`}>Tosin</a>
-    <nav aria-label="Main" class="r-main">
-      {railLinks.map(l => <a href={l.href} data-spy={l.key} aria-current={l.cur ? 'page' : undefined}>{l.label}</a>)}
+  <header class="pillbar" id="pillbar" aria-label="Site">
+    <a href="/" class="p-logo wordmark" aria-label={`${site.name}, home`}>Tosin</a>
+    <nav class="pill" aria-label="Main">
+      <a href="/#work" data-spy="work" aria-current={path.startsWith('/work') ? 'page' : undefined}>Work</a>
+      <a href="/about" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+      <i class="sep" aria-hidden="true"></i>
+      <a href={site.cv}>CV</a>
+      <button class="p-icon" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
     </nav>
-    <nav aria-label="Elsewhere" class="r-sub">
-      <a href={site.linkedin} rel="noopener">LinkedIn</a>
-      <a href={`mailto:${site.email}`}>Email</a>
-    </nav>
-    <div class="r-foot">
-      <div class="r-ctrl">
-        {homeMode && (
-          <div class="mode" role="group" aria-label="View mode">
-            <a href="/?list" data-mode="list" aria-label="List view" title="List view" aria-current={homeMode === 'list' ? 'true' : undefined}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
-            <a href="/canvas" data-mode="canvas" aria-label="Canvas view" title="Canvas view" aria-current={homeMode === 'canvas' ? 'true' : undefined}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="9" y="4" width="5" height="4" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="4" y="9" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
-          </div>
-        )}
-        <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
-      </div>
-      <p class="r-time mono clock-line"><span data-lagos-clock></span> · Lagos</p>
-    </div>
-  </aside>
+  </header>
 )}
 <header class={`nav ${rail ? 'with-rail' : ''}`} id="nav">
   <div class="wrap bar">
@@ -105,11 +94,12 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
 
 <script is:inline>
   (function () {
-    const nav = document.getElementById('nav'), btn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
+    const pill = document.getElementById('pillbar'), nav = document.getElementById('nav'), btn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
     let last = scrollY;
     addEventListener('scroll', () => {
       const y = scrollY;
       nav.classList.toggle('scrolled', y > 8);
+      if (pill) pill.classList.toggle('scrolled', y > 80); // signature fades once content scrolls under it
       if (!nav.classList.contains('open')) nav.classList.toggle('hide', y > last && y > 240);
       last = y;
     }, { passive: true });
@@ -124,7 +114,7 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
     // View mode: remember the visitor's choice
     document.querySelectorAll('[data-mode]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('homeMode', a.dataset.mode); } catch {} }));
     // Rail scroll-spy on the homepage: Work / Contact light up as you reach them
-    const spy = document.querySelectorAll('.rail [data-spy]');
+    const spy = document.querySelectorAll('.pill [data-spy]');
     if (spy.length && location.pathname === '/' && 'IntersectionObserver' in window) addEventListener('DOMContentLoaded', () => {
       const map = { work: document.getElementById('work'), contact: document.getElementById('contact') };
       const vis = {};
@@ -141,26 +131,24 @@ const isCurrent = (m: string) => m && (m === '/' ? path === '/' : path.startsWit
 </script>
 
 <style>
-  /* ───── Side rail (desktop ≥1200px) ───── */
-  .rail { display: none; }
-  @media (min-width: 1200px) {
-    .rail { display: flex; flex-direction: column; position: fixed; z-index: 45; left: 0; top: 0; bottom: 0; width: var(--rail); padding: 34px 28px 28px 40px; }
+  /* ───── Floating pill bar (desktop ≥900px; ref: Audrey Leo) ───── */
+  .pillbar { display: none; }
+  @media (min-width: 900px) {
+    .pillbar { display: flex; position: fixed; z-index: 45; top: 22px; left: 0; right: 0; justify-content: space-between; align-items: center; padding-inline: var(--gutter); pointer-events: none; transition: transform .45s var(--ease), opacity .3s; }
+    .pillbar > * { pointer-events: auto; }
+    .pillbar.hide { transform: translateY(-140%); opacity: 0; }
     .nav.with-rail { display: none; }
-    :global(body:has(.rail)) { padding-left: var(--rail); }
   }
-  .r-logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; font-size: 18px; margin-bottom: 64px; }
-  .r-main, .r-sub { display: flex; flex-direction: column; }
-  .r-main { gap: 14px; margin-bottom: 40px; }
-  .r-main a { font-size: 21px; letter-spacing: -.02em; text-decoration: none; color: var(--muted); transition: color .2s, transform .3s var(--ease); width: max-content; }
-  .r-main a:hover, .r-main a[aria-current], .r-main a[data-on] { color: var(--text); }
-  .r-main a[aria-current]::before, .r-main a[data-on]::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--coin); margin: 0 10px 0 -16px; vertical-align: middle; }
-  .r-sub { gap: 9px; }
-  .r-sub a { font-size: 15px; text-decoration: none; color: var(--muted); width: max-content; transition: color .2s; }
-  .r-sub a:hover { color: var(--text); }
-  .r-foot { margin-top: auto; display: grid; gap: 12px; }
-  .r-ctrl { display: flex; gap: 8px; align-items: center; }
-  .r-time { margin: 0; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-  .rail .icon-btn { width: 34px; height: 34px; }
+  .p-logo { text-decoration: none; transition: opacity .3s, transform .4s var(--ease); }
+  .pillbar.scrolled .p-logo { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  .pill { display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 99px; background: color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 0 0 1px var(--line), 0 12px 30px -16px rgba(0,0,0,.25); }
+  .pill > a { font-size: 14.5px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 99px; transition: color .2s, background .2s; }
+  .pill > a:hover { color: var(--text); }
+  .pill > a[aria-current], .pill > a[data-on] { color: var(--text); background: color-mix(in oklab, var(--text) 7%, transparent); }
+  .pill .sep { width: 1px; height: 18px; background: var(--line-strong); opacity: .35; margin: 0 4px; }
+  .pill .mode { margin-left: 4px; border: 0; background: color-mix(in oklab, var(--text) 5%, transparent); }
+  .p-icon { appearance: none; border: 0; background: none; color: var(--text); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+  .p-icon:hover { background: color-mix(in oklab, var(--text) 7%, transparent); }
 
   .nav { position: sticky; top: 0; z-index: 50; transition: transform .45s var(--ease); }
   .nav::before { content: ''; position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity .3s; background: color-mix(in oklab, var(--bg) 84%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--line); }

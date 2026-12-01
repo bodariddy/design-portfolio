@@ -32,7 +32,7 @@ const covers: Record<string, Cover> = {
 <section id="work" class="work" aria-labelledby="work-title">
   <div class="wrap work-head">
     <h2 id="work-title">Selected work</h2>
-    <p class="mono muted">{String(projects.length).padStart(2, '0')} featured · 2019 — 2026</p>
+    <p class="mono muted">{String(projects.length).padStart(2, '0')} featured · 2019 — 2026<a class="to-canvas" href="/canvas" data-mode="canvas">View as canvas ↗</a></p>
   </div>
 
   <div class="wrap">
@@ -125,6 +125,9 @@ const covers: Record<string, Cover> = {
   .work { padding-block: clamp(64px, 9vw, 128px) 0; position: relative; }
   .work-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: clamp(24px, 3vw, 40px); flex-wrap: wrap; }
   .work-head .mono { margin: 0 0 .6em; }
+  .to-canvas { margin-left: 16px; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .to-canvas:hover { border-color: var(--text); }
+  @media (max-width: 800px) { .to-canvas { display: none; } }
   .work-head h2 { margin: 0; font-size: clamp(48px, 9vw, 136px); line-height: .88; letter-spacing: -.055em; font-weight: 500; }
   .work-head .serif { font-weight: 400; letter-spacing: -.025em; }
 
