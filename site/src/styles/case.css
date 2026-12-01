@@ -83,3 +83,5 @@
 .case-body .bframe .bbar { height: 22px; display: flex; gap: 5px; align-items: center; padding: 0 10px; background: #ece9e4; }
 .case-body .bframe .bbar i { width: 7px; height: 7px; border-radius: 50%; background: #c9c3ba; }
 .case-body .duo .bframe img { border-radius: 0 !important; box-shadow: none !important; filter: none !important; }
+.case-body .photo { max-width: 1120px; margin: 16px auto 0; padding: 0; background: none; }
+.case-body .photo img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 30px 50px -30px rgba(0,0,0,.35); }

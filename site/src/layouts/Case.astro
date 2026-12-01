@@ -70,12 +70,12 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
           <p class="big-p">{tldr.problem}</p>
           <p class="lbl label">What I did</p>
           <p class="body-p">{tldr.did}</p>
+          {scope.length > 0 && <><p class="lbl label">Scope</p><p class="body-p scope-p">{scope.join(' · ')}</p></>}
         </div>
-        {results.length > 0 && <ul class="results" role="list" data-reveal style={`--em:${Math.max(1.8, ...results.map(r => [...r.value].reduce((w, c) => w + (c === ' ' ? .25 : c === '→' ? .62 : .44), 0))).toFixed(2)}`}>
+        {results.length > 0 && <ul class:list={['results', { inline: results.length <= 2 }]} role="list" data-reveal style={`--em:${Math.max(1.8, ...results.map(r => [...r.value].reduce((w, c) => w + (c === ' ' ? .25 : c === '→' ? .62 : .44), 0))).toFixed(2)}`}>
           {results.map(r => <li><b>{r.value}</b><span>{r.label}</span></li>)}
         </ul>}
         {resultsNote && <p class="results-note">{resultsNote}</p>}
-        {scope.length > 0 && <p class="scope-line"><b>Scope</b>{scope.join(' · ')}</p>}
       </section>
 
       <article class="body case-body">
@@ -193,9 +193,11 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
   .results li { max-width: 300px; display: grid; align-content: start; gap: 8px; padding: 18px 18px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); container-type: inline-size; }
   /* All numbers in the row share one size: whatever lets the widest value (--em, estimated in ems) fit its card */
   .results b { display: flex; align-items: flex-end; height: clamp(30px, 3vw, 44px); white-space: nowrap; font-size: min(clamp(30px, 3vw, 44px), calc(100cqi / (var(--em, 1.8) * 1.22))); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .scope-p { color: var(--muted); }
+  /* One or two results line up with the text column; larger sets keep the wide row */
+  .results.inline { max-width: 640px; box-sizing: content-box; grid-template-columns: repeat(auto-fill, minmax(200px, 300px)); }
+  .body-p + .lbl { margin-top: 36px; }
   .results-note { max-width: 1120px; margin: 14px auto 0; padding: 0 var(--gutter); color: var(--muted); font-size: 14px; }
-  .scope-line { max-width: 1120px; margin: 18px auto 0; padding: 0 var(--gutter); color: var(--muted); font-size: 15px; line-height: 1.6; }
-  .scope-line b { color: var(--text); font-weight: 500; margin-right: .6em; }
   .results span { color: var(--muted); font-size: 14px; line-height: 1.35; }
 
   /* Up next */
