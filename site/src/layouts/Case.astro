@@ -22,9 +22,10 @@ interface Props {
   results?: { value: string; label: string }[]; // measured outcomes only
   scope?: string[]; // what was built (counts, surfaces): shown as one quiet line, never as a result
   resultsNote?: string;
+  heroFull?: boolean; // hero is a full photo with its own background: fill the panel, no plate
   stage?: { kind: 'phone' | 'browser'; screens: ImageMetadata[]; url?: string };
 }
-const { slug, title, sub, meta, hero, heroAlt, tldr, results = [], scope = [], resultsNote, stage } = Astro.props;
+const { slug, title, sub, meta, hero, heroAlt, tldr, results = [], scope = [], resultsNote, stage, heroFull = false } = Astro.props;
 const i = projects.findIndex(p => p.slug === slug);
 const p = projects[i];
 const live = projects.filter(x => hasPage(x.slug));
@@ -49,7 +50,7 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
         <div class="c-media plate-vars">
           {stage
             ? <Stage kind={stage.kind} screens={stage.screens} url={stage.url} label={heroAlt} />
-            : <div class="c-img"><Image src={hero} alt={heroAlt} widths={[800, 1400]} sizes="(max-width: 900px) 94vw, 50vw" loading="eager" /></div>}
+            : <div class:list={['c-img', { full: heroFull }]}><Image src={hero} alt={heroAlt} widths={[800, 1400]} sizes="(max-width: 900px) 94vw, 50vw" loading="eager" /></div>}
         </div>
       </header>
 
@@ -168,6 +169,8 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
   .c-media :global(.stage) { height: auto; min-height: 520px; border-radius: 22px 0 0 22px; }
   .c-img { border-radius: 22px 0 0 22px; overflow: hidden; background: var(--plate); padding: clamp(28px, 4vw, 56px) 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px); display: grid; align-items: center; }
   .c-img :global(img) { width: 100%; height: auto; border-radius: 12px 0 0 12px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); }
+  .c-img.full { padding: 0 !important; background: #0b0b0c; }
+  .c-img.full :global(img) { height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
 
   /* Meta + intro */
   .c-intro { display: grid; grid-template-columns: 220px minmax(0, 620px); justify-content: center; gap: clamp(32px, 6vw, 96px); padding-block: clamp(64px, 9vw, 120px) clamp(32px, 5vw, 64px); }

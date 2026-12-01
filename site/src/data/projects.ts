@@ -88,7 +88,7 @@ export const projects: Project[] = [
     ch: 4,
     name: 'Clink',
     headline: 'Co-founding a payment-link tool, from idea to shutdown',
-    story: 'Co-founded a payment-link tool, then shut it down when fraud outgrew it.',
+    story: 'Co-founded a payment‑link tool so small sellers could get paid without sharing their bank details.',
     tags: ['Fintech', 'Founder'],
     years: '2021 – 2022',
     colour: '--w-clink',

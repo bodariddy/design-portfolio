@@ -9,7 +9,7 @@ import r2 from '../assets/work/roqqu/stocks-home.webp';
 import q1 from '../assets/work/qash/home-gbp.webp';
 import q2 from '../assets/work/qash/card.webp';
 import e1 from '../assets/work/en1/landing.webp';
-import c1 from '../assets/work/clink/dashboard.webp';
+import c1 from '../assets/work/clink/hero.webp';
 import g1 from '../assets/work/glover-lite/dashboard-final.webp';
 import g2 from '../assets/work/glover-lite/airtime.webp';
 import w1 from '../assets/work/weave/home.webp';
@@ -19,12 +19,12 @@ import w2 from '../assets/work/weave/review.webp';
 type Cover =
   | { kind: 'phones'; front: ImageMetadata; back?: ImageMetadata }
   | { kind: 'browser'; img: ImageMetadata; url: string }
-  | { kind: 'float'; img: ImageMetadata };
+  | { kind: 'float'; img: ImageMetadata; cutout?: boolean }; // cutout: devices with transparent background, no card behind
 const covers: Record<string, Cover> = {
   roqqu: { kind: 'phones', front: r1, back: r2 },
   qash: { kind: 'phones', front: q1, back: q2 },
   en1: { kind: 'browser', img: e1, url: 'en1.ng' },
-  clink: { kind: 'float', img: c1 },
+  clink: { kind: 'float', img: c1, cutout: true },
   'glover-lite': { kind: 'phones', front: g1, back: g2 },
   weave: { kind: 'phones', front: w1, back: w2 },
 };
@@ -56,7 +56,7 @@ const covers: Record<string, Cover> = {
                   ) : c.kind === 'browser' ? (
                     <div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="mono">{c.url}</span></div><Image src={c.img} alt="" widths={[600, 1000]} sizes="(max-width: 900px) 80vw, 56vw" loading={i < 2 ? 'eager' : 'lazy'} /></div>
                   ) : (
-                    <div class="float"><Image src={c.img} alt="" widths={[600, 1000]} sizes="(max-width: 900px) 80vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} /></div>
+                    <div class:list={['float', { cutout: c.cutout }]}><Image src={c.img} alt="" widths={[600, 1000]} sizes="(max-width: 900px) 80vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} /></div>
                   )
                 ); })()}
                 {p.isNew && (
@@ -163,6 +163,8 @@ const covers: Record<string, Cover> = {
   .float { position: absolute; z-index: 1; left: 7%; right: 7%; top: 10%; bottom: 10%; border-radius: 14px; overflow: hidden; background: #fff;
     box-shadow: 0 34px 60px -24px rgba(0,0,0,.5); transform: rotate(-2deg); transition: transform .9s var(--ease); }
   .float :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .float.cutout { left: 6%; right: 6%; top: 7%; bottom: 7%; background: transparent; box-shadow: none; overflow: visible; transform: none; }
+  .float.cutout :global(img) { object-fit: contain; filter: drop-shadow(0 26px 30px rgba(0,0,0,.28)); }
 
   .new { position: absolute; top: 14px; right: 14px; z-index: 2; width: 78px; height: 38px; display: grid; place-items: center; color: #ff2fa0; font: 400 21px var(--f-serif); font-style: italic; }
   .new svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
