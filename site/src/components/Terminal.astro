@@ -31,7 +31,7 @@ const receiptData = JSON.stringify(projects.map(p => ({ ch: p.ch, name: p.name, 
       <!-- CH1 Roqqu: balance counts up, chart draws, trade confirms -->
       <section class="ch" data-for="1">
         <p class="s-label">Portfolio balance</p>
-        <p class="s-big" data-count="1284500" data-prefix="₦">₦0</p>
+        <p class="s-big" data-count="1284500" data-prefix="NGN ">NGN 0</p>
         <svg class="spark" viewBox="0 0 200 50" preserveAspectRatio="none"><path d="M0 42 L20 38 L38 40 L55 30 L72 33 L90 22 L108 26 L126 15 L144 19 L162 9 L180 12 L200 4" /></svg>
         <div class="s-row"><span class="pill pill-coin">BTC</span><span class="s-small">+4.21% today</span></div>
         <div class="toast">Trade complete <b>✓</b></div>
@@ -42,7 +42,7 @@ const receiptData = JSON.stringify(projects.map(p => ({ ch: p.ch, name: p.name, 
         <p class="s-label">Configure your EN1</p>
         <svg class="car" viewBox="0 0 220 70"><path class="body" d="M12 50 C14 38 30 34 52 32 L78 18 C88 12 100 10 124 10 L150 11 C166 12 176 20 188 30 C200 32 210 38 210 50 Z" /><circle cx="56" cy="52" r="11" class="wheel"/><circle cx="168" cy="52" r="11" class="wheel"/><path class="glass" d="M84 20 L100 14 L146 14 L170 30 L76 30 Z"/></svg>
         <div class="swatches"><i></i><i></i><i></i><i></i></div>
-        <div class="s-row"><span class="s-small">Long range · 21″ wheels</span><span class="s-strong">₦48.5M</span></div>
+        <div class="s-row"><span class="s-small">Long range · 21″ wheels</span><span class="s-strong">NGN 48.5M</span></div>
       </section>
 
       <!-- CH3 Clink: payment link goes from pending to paid -->
@@ -50,7 +50,7 @@ const receiptData = JSON.stringify(projects.map(p => ({ ch: p.ch, name: p.name, 
         <p class="s-label">Payment link</p>
         <div class="link-card">
           <span class="mono link-url">clink.ng/ade-kicks</span>
-          <span class="s-strong">₦25,000</span>
+          <span class="s-strong">NGN 25,000</span>
           <span class="status"><span class="pending">Pending…</span><span class="paid">Paid ✓</span></span>
         </div>
         <div class="s-row"><span class="s-small">12 views · 3 clicks</span><span class="s-small paid-count">1 paid</span></div>
@@ -62,21 +62,21 @@ const receiptData = JSON.stringify(projects.map(p => ({ ch: p.ch, name: p.name, 
         <p class="s-label">Dollar balance</p>
         <p class="s-big" data-count="1250" data-prefix="$">$0</p>
         <div class="vcard"><span class="mono">QASH · VIRTUAL</span><span class="mono">•••• 4021</span><b>VISA</b></div>
-        <div class="s-row"><span class="s-small">₦1,850,000 → $1,250</span><span class="s-small conv">Converted ✓</span></div>
+        <div class="s-row"><span class="s-small">NGN 1,850,000 → $1,250</span><span class="s-small conv">Converted ✓</span></div>
       </section>
 
       <!-- CH5 Weave: group payout waits for approvals -->
       <section class="ch" data-for="5">
         <p class="s-label">Harmony Court · Purse</p>
-        <p class="s-big" data-count="482500" data-prefix="₦">₦0</p>
-        <div class="appr"><span>Gate repair · ₦185,000</span><span class="sig"><i></i><i></i><i></i></span></div>
+        <p class="s-big" data-count="482500" data-prefix="NGN ">NGN 0</p>
+        <div class="appr"><span>Gate repair · NGN 185,000</span><span class="sig"><i></i><i></i><i></i></span></div>
         <div class="s-row"><span class="s-small">Rule: 2 of 3 signatories</span><span class="s-small conv">Approved ✓</span></div>
       </section>
 
       <!-- CH00 hidden game: collect coins -->
       <section class="ch ch-game" data-for="0">
         <canvas id="game" width="240" height="150" aria-label="Coin snake game"></canvas>
-        <div class="g-hud mono"><span>₦<b id="g-score">0</b></span><span id="g-msg">Arrows / 2·4·5·6</span></div>
+        <div class="g-hud mono"><span>NGN <b id="g-score">0</b></span><span id="g-msg">Arrows / 2·4·5·6</span></div>
       </section>
 
       <div class="static" aria-hidden="true"></div>
@@ -120,7 +120,7 @@ const receiptData = JSON.stringify(projects.map(p => ({ ch: p.ch, name: p.name, 
   function countUp(el) {
     const end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
     const t0 = performance.now(), dur = 1100;
-    const fmt = v => pre + Math.round(v).toLocaleString('en-NG') + (pre === '₦' ? '.00' : '') + suf;
+    const fmt = v => pre + Math.round(v).toLocaleString('en-NG') + (pre === 'NGN ' ? '.00' : '') + suf;
     if (reduce) { el.textContent = fmt(end); return; }
     (function tick(t) {
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
@@ -198,7 +198,7 @@ const receiptData = JSON.stringify(projects.map(p => ({ ch: p.ch, name: p.name, 
     let best = 0; try { best = Math.max(+localStorage.getItem('coinrun') || 0, game.score); localStorage.setItem('coinrun', best); } catch {}
     $('g-msg').textContent = 'Game over · OK to retry';
     $('r-ch').textContent = 'CH 00'; $('r-name').textContent = 'COIN RUN';
-    $('r-lines').innerHTML = [['COINS', String(game.score / 1000)], ['TOTAL', '₦' + game.score.toLocaleString('en-NG')], ['BEST', '₦' + best.toLocaleString('en-NG')]].map(([k, v]) => `<div><span>${k}</span><i></i><b>${v}</b></div>`).join('');
+    $('r-lines').innerHTML = [['COINS', String(game.score / 1000)], ['TOTAL', 'NGN ' + game.score.toLocaleString('en-NG')], ['BEST', 'NGN ' + best.toLocaleString('en-NG')]].map(([k, v]) => `<div><span>${k}</span><i></i><b>${v}</b></div>`).join('');
     receipt.classList.remove('print'); void receipt.offsetWidth; receipt.classList.add('print');
     draw();
   }
@@ -414,7 +414,7 @@ const receiptData = JSON.stringify(projects.map(p => ({ ch: p.ch, name: p.name, 
   /* CH4 */
   .cards { position: relative; height: 70px; }
   .cards i { position: absolute; left: 50%; top: 4px; width: 92px; height: 58px; margin-left: -46px; border-radius: 8px; background: linear-gradient(135deg, #c92f63, #7d1b40); box-shadow: 0 6px 14px rgba(0,0,0,.4); }
-  .cards i::after { content: 'GIFT · ₦50,000'; position: absolute; left: 8px; bottom: 6px; font: 700 7px var(--f-mono); color: #fff; letter-spacing: .05em; }
+  .cards i::after { content: 'GIFT · NGN 50,000'; position: absolute; left: 8px; bottom: 6px; font: 700 7px var(--f-mono); color: #fff; letter-spacing: .05em; }
   .cards i:nth-child(2) { background: linear-gradient(135deg, #f2a900, #b97800); }
   .cards i:nth-child(3) { background: linear-gradient(135deg, #0b8086, #064a4d); }
   .play .cards i:nth-child(1) { animation: fanL .7s .2s var(--ease) forwards; }

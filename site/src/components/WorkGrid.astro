@@ -184,7 +184,8 @@ const covers: Record<string, Cover> = {
   .tag { border: 1px solid var(--line-strong); border-radius: 4px; padding: 4px 8px; font-size: 10.5px; color: var(--muted); line-height: 1; opacity: .8; }
   .go { display: none; font-size: 14px; font-weight: 600; white-space: nowrap; margin-left: 6px; }
   .go span { display: inline-block; transition: transform .3s var(--ease); }
-  @media (hover: none) { .go { display: inline; } }
+  /* Touch: the link always gets its own line under the tags, so it sits in the same place on every card */
+  @media (hover: none) { .go { display: block; flex-basis: 100%; margin: 10px 0 0; } }
 
   .card { grid-column: 1 / -1; }
   @media (min-width: 900px) {

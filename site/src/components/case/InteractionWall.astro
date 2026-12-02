@@ -8,7 +8,7 @@ const { title = 'Interaction details' } = Astro.props;
   <div class="iw-head">
     <p class="label">Details</p>
     <h2 id="iw-title">{title}</h2>
-    <p class="muted iw-sub">The small moments that carry the trust. Rebuilt in code. Click any tile to expand it.</p>
+    <p class="muted iw-sub">The small moments that carry the trust. Rebuilt in code. <span class="iw-click">Click</span><span class="iw-tap">Tap</span> any tile to expand it.</p>
   </div>
 
   <div class="iw-grid">
@@ -164,4 +164,6 @@ const { title = 'Interaction details' } = Astro.props;
   @media (max-width: 900px) { .iw-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .iw-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; } .tall { grid-row: span 1; } .dlg-stage .demo { transform: scale(1.15); } }
   @media (prefers-reduced-motion: reduce) { .demo *, .demo { animation: none !important; } .d-slide .t1 { opacity: .55; } }
+  .iw-tap { display: none; }
+  @media (hover: none) { .iw-click { display: none; } .iw-tap { display: inline; } }
 </style>
