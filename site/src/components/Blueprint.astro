@@ -27,14 +27,16 @@
   // Keep the grid out from behind text: one hole per rendered line of text (and per button),
   // padded a little, so lines and dots stop short of the words instead of running through them.
   const PAD = 12;
-  const CLEAR = 'main :is(h1, h2, h3, p, .btn, .who, .yrs, .work-head .mono, .work-head a)';
+  const CLEAR = 'main :is(h1, h2, h3, p, .btn, .work-head .mono, .work-head a, .exp ol)';
+  // Elements cleared as one whole box (not line by line): buttons, and lists that draw their own rules
+  const WHOLE = '.btn, .exp ol';
   function holes() {
     const out: DOMRect[] = [];
     const range = document.createRange();
     document.querySelectorAll(CLEAR).forEach((el) => {
       const box = el.getBoundingClientRect();
       if (box.bottom < -PAD || box.top > H + PAD || !box.width) return;
-      if (el.matches('.btn')) { out.push(box); return; }
+      if (el.matches(WHOLE)) { out.push(new DOMRect(box.left - PAD, box.top - PAD, box.width + PAD * 2, box.height + PAD * 2)); return; }
       range.selectNodeContents(el);
       for (const r of range.getClientRects()) if (r.width > 1) out.push(r);
     });
