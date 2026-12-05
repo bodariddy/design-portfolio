@@ -4,8 +4,6 @@
 // name · outcome · years on one line, metrics + outlined tags on the next (refs: Bill Guo, Grain).
 import { featured as projects, others, hasPage } from '../data/projects';
 import { Image } from 'astro:assets';
-import r1 from '../assets/work/roqqu/home.webp';
-import r2 from '../assets/work/roqqu/stocks-home.webp';
 import q1 from '../assets/work/qash/home-gbp.webp';
 import q2 from '../assets/work/qash/card.webp';
 import e1 from '../assets/work/en1/landing.webp';
@@ -14,14 +12,16 @@ import g1 from '../assets/work/glover-lite/dashboard-final.webp';
 import g2 from '../assets/work/glover-lite/airtime.webp';
 import w1 from '../assets/work/weave/home.webp';
 import w2 from '../assets/work/weave/review.webp';
+import rPhoto from '../assets/work/roqqu/hero-mockup.webp';
 
 // Each cover = a 3-colour mesh in the project's palette + real screens in premium frames.
 type Cover =
   | { kind: 'phones'; front: ImageMetadata; back?: ImageMetadata }
   | { kind: 'browser'; img: ImageMetadata; url: string }
-  | { kind: 'float'; img: ImageMetadata; cutout?: boolean }; // cutout: devices with transparent background, no card behind
+  | { kind: 'float'; img: ImageMetadata; cutout?: boolean }
+  | { kind: 'photo'; img: ImageMetadata }; // a styled product photo that fills the cover // cutout: devices with transparent background, no card behind
 const covers: Record<string, Cover> = {
-  roqqu: { kind: 'phones', front: r1, back: r2 },
+  roqqu: { kind: 'photo', img: rPhoto },
   qash: { kind: 'phones', front: q1, back: q2 },
   en1: { kind: 'browser', img: e1, url: 'en1.ng' },
   clink: { kind: 'float', img: c1, cutout: true },
@@ -53,6 +53,8 @@ const covers: Record<string, Cover> = {
                       {c.back && <div class="ph ph-back iph"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><Image src={c.back} alt="" widths={[300, 520]} sizes="200px" loading="lazy" /></div>}
                       <div class="ph ph-front iph"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><Image src={c.front} alt="" widths={[300, 520]} sizes="220px" loading={i < 2 ? 'eager' : 'lazy'} /></div>
                     </div>
+                  ) : c.kind === 'photo' ? (
+                    <Image class="photo" src={c.img} alt="" widths={[800, 1400, 2000]} sizes="(max-width: 900px) 94vw, 1360px" loading={i < 2 ? 'eager' : 'lazy'} />
                   ) : c.kind === 'browser' ? (
                     <div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="mono">{c.url}</span></div><Image src={c.img} alt="" widths={[600, 1000]} sizes="(max-width: 900px) 80vw, 56vw" loading={i < 2 ? 'eager' : 'lazy'} /></div>
                   ) : (
@@ -128,7 +130,9 @@ const covers: Record<string, Cover> = {
   .to-canvas { margin-left: 16px; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
   .to-canvas:hover { border-color: var(--text); }
   @media (max-width: 800px) { .to-canvas { display: none; } }
-  .work-head h2 { margin: 0; font-size: clamp(48px, 9vw, 136px); line-height: .88; letter-spacing: -.055em; font-weight: 500; }
+  .work-head h2 { margin: 0; font-size: clamp(30px, 3.2vw, 46px); line-height: 1; letter-spacing: -.035em; font-weight: 400; }
+  .media :global(img.photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  @media (hover: hover) { .card a:hover .media :global(img.photo) { transform: scale(1.02); } }
   .work-head .serif { font-weight: 400; letter-spacing: -.025em; }
 
   .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(72px, 9vw, 128px) clamp(20px, 2.4vw, 36px); }
