@@ -12,7 +12,8 @@ import g1 from '../assets/work/glover-lite/dashboard-final.webp';
 import g2 from '../assets/work/glover-lite/airtime.webp';
 import w1 from '../assets/work/weave/home.webp';
 import w2 from '../assets/work/weave/review.webp';
-import rPhoto from '../assets/work/roqqu/hero-mockup.webp';
+import r1 from '../assets/work/roqqu/home.webp';
+import r2 from '../assets/work/roqqu/stocks-home.webp';
 
 // Each cover = a 3-colour mesh in the project's palette + real screens in premium frames.
 type Cover =
@@ -21,7 +22,7 @@ type Cover =
   | { kind: 'float'; img: ImageMetadata; cutout?: boolean }
   | { kind: 'photo'; img: ImageMetadata }; // a styled product photo that fills the cover // cutout: devices with transparent background, no card behind
 const covers: Record<string, Cover> = {
-  roqqu: { kind: 'photo', img: rPhoto },
+  roqqu: { kind: 'phones', front: r1, back: r2 },
   qash: { kind: 'phones', front: q1, back: q2 },
   en1: { kind: 'browser', img: e1, url: 'en1.ng' },
   clink: { kind: 'float', img: c1, cutout: true },

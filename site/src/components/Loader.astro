@@ -1,0 +1,106 @@
+---
+// Intro (ref: Duo Studio's bracket loader, adapted):
+// two hairline brackets sit closed on a dark screen, then part as a counter runs 0 → 100,
+// revealing the signature between them. At 100 the brackets close on it, the signature
+// flies into the nav, and the panel lifts off the page. Once per visit; skipped for
+// reduced motion. Click, Enter or Esc skips.
+---
+<div id="loader" aria-hidden="true">
+  <div class="l-mark">
+    <i class="br br-l"></i>
+    <span class="l-sig">Tosin</span>
+    <i class="br br-r"></i>
+  </div>
+  <span class="l-count mono"><b>0</b>%</span>
+</div>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById('loader');
+    if (!el) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    var root = document.documentElement;
+    if (reduce || seen) { el.remove(); root.classList.add('intro-done'); return; }
+    root.classList.add('is-loading');
+
+    var num = el.querySelector('.l-count b');
+    var mark = el.querySelector('.l-mark');
+    var sig = el.querySelector('.l-sig');
+    var loaded = document.readyState === 'complete';
+    addEventListener('load', function () { loaded = true; });
+
+    var start = performance.now(), MIN = 1300, MAX = 3200, p = 0, ended = false;
+    function tick(now) {
+      if (ended) return;
+      var t = now - start;
+      // Time-based ease towards 90%, then on to 100 once the page has loaded (or MAX is hit).
+      var target = (loaded && t > MIN) || t > MAX ? 100 : Math.min(90, 90 * (1 - Math.pow(1 - Math.min(t / MIN, 1), 3)));
+      p += (target - p) * 0.14;
+      if (target === 100 && p > 99.4) p = 100;
+      num.textContent = Math.round(p);
+      el.style.setProperty('--p', (p / 100).toFixed(4));
+      if (p === 100) return finish();
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    function finish() {
+      if (ended) return; ended = true;
+      el.classList.add('closing');           // brackets snap shut around the signature
+      setTimeout(function () {
+        // Fly the signature to wherever the nav signature sits on this screen size.
+        var logos = document.querySelectorAll('.wordmark');
+        var target = null;
+        for (var i = 0; i < logos.length; i++) { var r = logos[i].getBoundingClientRect(); if (r.width) { target = r; break; } }
+        if (target) {
+          var s = sig.getBoundingClientRect();
+          var k = target.height / s.height;
+          mark.style.transform = 'translate(' + (target.left + target.width / 2 - (s.left + s.width / 2)) + 'px,' + (target.top + target.height / 2 - (s.top + s.height / 2)) + 'px) scale(' + k + ')';
+        }
+        el.classList.add('out');             // panel lifts
+        root.classList.remove('is-loading');
+        root.classList.add('intro-done');
+        setTimeout(function () { el.remove(); }, 1100);
+      }, 420);
+    }
+    function skip() { p = 100; num.textContent = '100'; el.style.setProperty('--p', 1); finish(); }
+    el.addEventListener('click', skip);
+    addEventListener('keydown', function k(e) { if (e.key === 'Enter' || e.key === 'Escape') { skip(); removeEventListener('keydown', k); } });
+  })();
+</script>
+
+<style>
+  #loader {
+    --p: 0; --ink: #141414; --paper: #f3f1ec;
+    position: fixed; inset: 0; z-index: 1000; background: var(--ink); color: var(--paper);
+    display: grid; place-items: center; cursor: pointer;
+    transition: clip-path 1s cubic-bezier(.76, 0, .24, 1);
+    clip-path: inset(0 0 0 0);
+  }
+  #loader.out { clip-path: inset(0 0 100% 0); }
+
+  .l-mark { position: relative; display: flex; align-items: center; transform-origin: center; transition: transform 1s cubic-bezier(.76, 0, .24, 1); }
+  /* Hairline brackets; the gap between them grows with progress */
+  .br { width: 12px; height: 72px; border: 1.5px solid var(--paper); flex: none; }
+  .br-l { border-right: 0; }
+  .br-r { border-left: 0; }
+  .l-sig {
+    font: 400 64px/1 var(--f-sign); padding-top: 10px; white-space: nowrap; overflow: hidden;
+    /* Width opens with progress: closed brackets at 0, the full signature (plus air) at 100 */
+    width: calc(var(--p) * 230px); text-align: center;
+    clip-path: inset(0 calc((1 - var(--p)) * 50%));
+  }
+  #loader.closing .l-sig { width: 170px; transition: width .4s cubic-bezier(.76, 0, .24, 1); }
+  #loader.out .br { opacity: 0; transition: opacity .3s; }
+  #loader.out .l-sig { color: var(--text); transition: color .6s .2s; }
+
+  .l-count { position: absolute; left: 50%; top: calc(50% + 60px); transform: translateX(-50%); font-size: 11px; letter-spacing: .08em; opacity: .55; }
+  .l-count b { font-weight: 400; display: inline-block; min-width: 3ch; text-align: right; }
+  #loader.closing .l-count, #loader.out .l-count { opacity: 0; transition: opacity .25s; }
+
+  /* Hide the real nav signature while the loader's copy is flying into its place */
+  :global(html.is-loading .wordmark) { opacity: 0; }
+  :global(html.intro-done .wordmark) { transition: opacity .3s .7s; }
+</style>

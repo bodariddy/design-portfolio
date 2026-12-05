@@ -19,7 +19,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'roqqu',
-    mesh: ['#2b36c9', '#8a6bff', '#19c2d6'],
+    mesh: ['#0e1a3d', '#2764ff', '#9db3d6'], // one hue: midnight navy, Roqqu blue glow, cool steel corner
     device: 'phone',
     ch: 1,
     name: 'Roqqu',
