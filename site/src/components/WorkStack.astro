@@ -1,0 +1,354 @@
+---
+// Selected work, variant 1: "stack" (ref: slsh.studio's hero, adapted).
+// The covers hang as a stack of cloth sheets that ripple gently. Scrolling walks through them:
+// the next sheet comes to the front and settles flat while its details open beside it, and the
+// one before lifts away. Click (or Enter) opens the case study.
+// WebGL, no libraries. Each sheet's texture is drawn at runtime from the real cover parts:
+// the project's mesh colours plus its screens in frames.
+// Without WebGL, or with reduced motion, the section is a plain list of covers instead.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { featured as projects, hasPage } from '../data/projects';
+import { covers } from '../data/covers';
+import Cover from './Cover.astro';
+
+const data = await Promise.all(projects.map(async (p) => {
+  const c = covers[p.slug];
+  const src = async (img: ImageMetadata, width: number) => (await getImage({ src: img, width, format: 'webp' })).src;
+  const imgs = c.kind === 'phones' ? [await src(c.front, 520), ...(c.back ? [await src(c.back, 520)] : [])]
+    : [await src(c.img, 1000)];
+  return { slug: p.slug, kind: c.kind, cutout: c.kind === 'float' ? !!c.cutout : false, url: c.kind === 'browser' ? c.url : '', mesh: p.mesh, imgs, href: hasPage(p.slug) ? `/work/${p.slug}` : '' };
+}));
+---
+<div class="stk" style={`--n:${projects.length}`} data-sheets={JSON.stringify(data)}>
+  <div class="pin">
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <div class="info wrap">
+      <ol class="items" role="list">
+        {projects.map((p, i) => {
+          const link = hasPage(p.slug);
+          return (
+            <li class="it" data-i={i} style={`--world: var(${p.colour})`}>
+              <p class="t mono"><i class="dot"></i>{String(p.ch).padStart(2, '0')} · {p.years}</p>
+              <h3 class="nm"><a href={link ? `/work/${p.slug}` : '#work'} tabindex={i === 0 ? 0 : -1}>{p.name}</a></h3>
+              <p class="x">{p.story ?? p.headline}</p>
+              {p.metrics.length > 0 && <p class="k">{p.metrics.map(m => <span><b>{m.value}</b> {m.label}</span>)}</p>}
+              <p class="tg">{p.tags.map(t => <span class="tag mono">{t}</span>)}</p>
+              <span class="go">{link ? 'Click the sheet to open the case study' : 'Case study soon'}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="count mono"><b>01</b> / {String(projects.length).padStart(2, '0')}</p>
+      <div class="rail" aria-hidden="true">{projects.map(() => <i></i>)}</div>
+    </div>
+  </div>
+
+  <!-- Fallback: no WebGL or reduced motion -->
+  <ul class="plain wrap" role="list">
+    {projects.map((p, i) => (
+      <li style={`--world: var(${p.colour})`}>
+        <a href={hasPage(p.slug) ? `/work/${p.slug}` : '#work'}>
+          <div class="pc"><Cover p={p} eager={i < 2} /></div>
+          <p class="t mono">{String(p.ch).padStart(2, '0')} · {p.years}</p>
+          <h3>{p.name}</h3>
+          <p class="x">{p.story ?? p.headline}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  type Sheet = { slug: string; kind: string; cutout: boolean; url: string; mesh: [string, string, string]; imgs: string[]; href: string };
+  const root = document.querySelector<HTMLElement>('.stk')!;
+  const cv = root.querySelector<HTMLCanvasElement>('.gl')!;
+  const sheets: Sheet[] = JSON.parse(root.dataset.sheets!);
+  const N = sheets.length;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gl = !calm ? cv.getContext('webgl', { antialias: true, premultipliedAlpha: true, alpha: true }) : null;
+
+  if (!gl) {
+    root.classList.add('flat');
+  } else {
+    root.classList.add('live');
+    run(gl);
+  }
+
+  function run(gl: WebGLRenderingContext) {
+    // ---------- Cover textures, drawn in 2D from the real cover parts ----------
+    const TW = 1024, TH = 1280; // sheet texture (portrait, 4:5)
+    const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const hex = (h: string) => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const mix = (a: string, b: string, t: number) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v * t + B[i] * (1 - t))).join(',')})`; };
+    const load = (src: string) => new Promise<HTMLImageElement>((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(im); im.src = src; });
+    const rr = (x: CanvasRenderingContext2D, X: number, Y: number, W: number, H: number, R: number) => { x.beginPath(); x.roundRect(X, Y, W, H, R); };
+
+    async function paint(s: Sheet) {
+      const c = document.createElement('canvas'); c.width = TW; c.height = TH;
+      const x = c.getContext('2d')!;
+      const [m1, m2, m3] = s.mesh;
+      const base = css('--cv-base') || '#1d1b19', hi = css('--cv-hi') || '#2c2925', lo = css('--cv-lo') || '#121110';
+      const dark = hex(base)[0] < 128;
+      // Mesh: same recipe as .cover-bg in global.css
+      const g0 = x.createLinearGradient(0, 0, TW * .4, TH); g0.addColorStop(0, mix(m1, base, dark ? .13 : .08)); g0.addColorStop(1, mix(m1, base, dark ? .22 : .14));
+      x.fillStyle = g0; x.fillRect(0, 0, TW, TH);
+      const blob = (cx: number, cy: number, rx: number, ry: number, col: string) => {
+        x.save(); x.translate(cx, cy); x.scale(rx / ry, 1);
+        const g = x.createRadialGradient(0, 0, 0, 0, 0, ry); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = g; x.fillRect(-ry, -ry, ry * 2, ry * 2); x.restore();
+      };
+      blob(TW, TH, TW * .9, TH * .8, mix(m1, lo, dark ? .3 : .2));
+      blob(TW * .06, 0, TW * .75, TH * .6, mix(m3, hi, dark ? .2 : .3));
+      blob(TW * .5, TH * .62, TW * .62, TH * .55, mix(m2, hi, dark ? .4 : .35));
+
+      const imgs = await Promise.all(s.imgs.map(load));
+      if (s.kind === 'phones') {
+        const phone = (im: HTMLImageElement, cx: number, cy: number, w: number, rot: number) => {
+          const h = w * 2.16;
+          x.save(); x.translate(cx, cy); x.rotate(rot * Math.PI / 180);
+          x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 60; x.shadowOffsetY = 30;
+          rr(x, -w / 2, -h / 2, w, h, w * .16); x.fillStyle = '#060607'; x.fill();
+          x.shadowColor = 'transparent';
+          const m = w * .036; rr(x, -w / 2 + m, -h / 2 + m, w - 2 * m, h - 2 * m, w * .125); x.save(); x.clip();
+          if (im.naturalWidth) { const iw = w - 2 * m, ih = iw * im.naturalHeight / im.naturalWidth; x.drawImage(im, -w / 2 + m, -h / 2 + m, iw, ih); }
+          x.restore();
+          rr(x, -w * .135, -h / 2 + h * .041, w * .27, h * .026, 99); x.fillStyle = '#000'; x.fill();
+          x.restore();
+        };
+        if (imgs[1]) phone(imgs[1], TW * .36, TH * .55, TW * .4, -7);
+        phone(imgs[0], TW * .62, TH * .5, TW * .42, 6);
+      } else if (s.kind === 'browser') {
+        const im = imgs[0], w = TW * .86, bar = 46, ih = w * 9.4 / 16, X = (TW - w) / 2, Y = TH * .3;
+        x.save(); x.translate(TW / 2, Y + ih / 2); x.rotate(-2 * Math.PI / 180); x.translate(-TW / 2, -(Y + ih / 2));
+        x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 70; x.shadowOffsetY = 34;
+        rr(x, X, Y, w, ih + bar, 22); x.fillStyle = '#111'; x.fill(); x.shadowColor = 'transparent';
+        x.save(); rr(x, X, Y, w, ih + bar, 22); x.clip();
+        x.fillStyle = '#242220'; x.fillRect(X, Y, w, bar);
+        ['#ff5f57', '#febc2e', '#28c840'].forEach((col, i) => { x.beginPath(); x.arc(X + 26 + i * 22, Y + bar / 2, 7, 0, 7); x.fillStyle = col; x.fill(); });
+        x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '20px ui-monospace, monospace'; x.textAlign = 'center'; x.fillText(s.url, X + w / 2, Y + bar / 2 + 7);
+        if (im.naturalWidth) { const sw = im.naturalWidth, sh = sw * 9.4 / 16; x.drawImage(im, 0, 0, sw, Math.min(sh, im.naturalHeight), X, Y + bar, w, ih); }
+        x.restore(); x.restore();
+      } else {
+        const im = imgs[0];
+        if (im.naturalWidth) {
+          const pad = TW * .07, bw = TW - pad * 2, bh = TH * .8, k = Math.min(bw / im.naturalWidth, bh / im.naturalHeight);
+          const w = im.naturalWidth * k, h = im.naturalHeight * k;
+          x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 60; x.shadowOffsetY = 30;
+          x.drawImage(im, (TW - w) / 2, (TH - h) / 2, w, h);
+        }
+      }
+      // inner vignette, like .media::after
+      const v = x.createRadialGradient(TW / 2, TH / 2, TH * .35, TW / 2, TH / 2, TH * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, dark ? 'rgba(0,0,0,.28)' : 'rgba(60,45,25,.1)');
+      x.fillStyle = v; x.fillRect(0, 0, TW, TH);
+      return c;
+    }
+
+    // ---------- GL setup ----------
+    const VS = `
+      attribute vec2 aP;          // plane position, x in [-.5,.5], y in [-.625,.625]
+      uniform mat4 uM;            // model-view-projection
+      uniform float uT, uAmp, uSeed;
+      varying vec2 vUv; varying float vShade;
+      vec3 cloth(vec2 p) {
+        float hang = .25 + .75 * (p.x + .5);                           // pinned-ish on the left, freer to the right
+        float z = sin(p.x * 4.2 + uT * 1.25 + uSeed) * .055
+                + sin(p.y * 3.6 - uT * .9 + uSeed * 1.7) * .045
+                + sin((p.x * 1.4 + p.y) * 7.0 + uT * 2.0) * .012;
+        float sag = (p.x + .5) * (p.x + .5) * .07 * sin(uT * .7 + uSeed); // the free corner lifts and falls
+        return vec3(p.x, p.y + z * .18 * uAmp - sag * .25 * uAmp, (z * hang + sag) * uAmp);
+      }
+      void main() {
+        vec3 q = cloth(aP);
+        float e = .01;
+        vec3 n = normalize(cross(cloth(aP + vec2(e, 0.)) - q, cloth(aP + vec2(0., e)) - q));
+        vShade = .8 + .32 * dot(n, normalize(vec3(-.45, .55, .7)));
+        vUv = vec2(aP.x + .5, .5 - aP.y / 1.25);
+        gl_Position = uM * vec4(q, 1.);
+      }`;
+    const FS = `
+      precision mediump float;
+      uniform sampler2D uTex; uniform float uA;
+      varying vec2 vUv; varying float vShade;
+      void main() {
+        vec4 c = texture2D(uTex, vUv);
+        gl_FragColor = vec4(c.rgb * vShade, 1.) * uA;
+      }`;
+    const sh = (t: number, src: string) => { const s = gl.createShader(t)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { root.classList.replace('live', 'flat'); return; }
+    gl.useProgram(prog);
+
+    // Plane grid
+    const SX = 40, SY = 50, pts: number[] = [], idx: number[] = [];
+    for (let j = 0; j <= SY; j++) for (let i = 0; i <= SX; i++) pts.push(i / SX - .5, .625 - (j / SY) * 1.25);
+    for (let j = 0; j < SY; j++) for (let i = 0; i < SX; i++) { const a = j * (SX + 1) + i, b = a + 1, c = a + SX + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    const aP = gl.getAttribLocation(prog, 'aP'); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+    const U = (n: string) => gl.getUniformLocation(prog, n);
+    const uM = U('uM'), uT = U('uT'), uAmp = U('uAmp'), uSeed = U('uSeed'), uA = U('uA');
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+    const tex: (WebGLTexture | null)[] = sheets.map(() => null);
+    async function textures() {
+      await Promise.all(sheets.map(async (s, i) => {
+        const c = await paint(s);
+        const t = tex[i] ?? gl.createTexture()!;
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        tex[i] = t;
+      }));
+      kick();
+    }
+    textures();
+    new MutationObserver(textures).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', textures);
+
+    // ---------- Tiny matrix kit (column-major) ----------
+    type M = number[];
+    const mul = (a: M, b: M): M => { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+    const persp = (fov: number, asp: number, n: number, f: number): M => { const t = 1 / Math.tan(fov / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; };
+    const tr = (x: number, y: number, z: number): M => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+    const sc = (s: number): M => [s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, 0, 0, 0, 1];
+    const ry = (a: number): M => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; };
+    const rx = (a: number): M => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; };
+    const rz = (a: number): M => { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; };
+
+    // ---------- Layout + scroll ----------
+    let W = 0, H = 0, dpr = 1, wide = true;
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; wide = innerWidth >= 900;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height); kick();
+    }
+    const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+    const ease = (t: number) => t * t * (3 - 2 * t);
+    function target() {
+      const r = root.getBoundingClientRect();
+      const run = root.offsetHeight - innerHeight;
+      return clamp((-r.top / run) * (N - 1) * 1.04, 0, N - 1);
+    }
+
+    const items = [...root.querySelectorAll<HTMLElement>('.it')];
+    const count = root.querySelector('.count b')!;
+    const rail = [...root.querySelectorAll<HTMLElement>('.rail i')];
+    let p = target(), active = -1, t0 = performance.now(), raf = 0, visible = false;
+
+    function frame(now: number) {
+      raf = 0;
+      const tgt = target();
+      p += (tgt - p) * .1; if (Math.abs(tgt - p) < .0005) p = tgt;
+      const t = (now - t0) / 1000;
+
+      // Details: the nearest sheet's details open as it arrives (open = 1 when it's settled in front)
+      const a = Math.round(p), open = ease(clamp(1 - Math.abs(p - a) * 2.4, 0, 1));
+      if (a !== active) {
+        items.forEach((el, i) => { el.classList.toggle('on', i === a); el.querySelector('a')!.tabIndex = i === a ? 0 : -1; });
+        rail.forEach((el, i) => el.classList.toggle('on', i === a));
+        count.textContent = String(a + 1).padStart(2, '0'); active = a;
+      }
+      root.style.setProperty('--open', open.toFixed(3));
+
+      // Camera: the stack sits left of the details on wide screens, above them on narrow ones
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      const asp = W / H;
+      const P = persp(.62, asp, .1, 50);
+      const V = wide ? tr(-.95 * Math.min(asp / 1.6, 1.25), .02, -4.1) : tr(-.22, .78, -6.6);
+
+      // Back to front
+      const order = sheets.map((_, i) => i).sort((i, j) => (j - p) - (i - p));
+      for (const i of order) {
+        if (!tex[i]) continue;
+        const d = i - p; // 0 = in front; >0 waiting behind; <0 gone
+        let x: number, y: number, z: number, rY: number, rZ: number, s: number, alpha: number;
+        if (d >= 0) {
+          // waiting sheets: up and back to the right, turned away, like a hanging run of flags
+          x = d * .34; y = d * .3; z = -d * .95;
+          rY = -.16 - Math.min(d, 1) * .32; rZ = Math.min(d, 1) * .04;
+          s = 1 - Math.min(d, 3) * .04;
+          alpha = clamp(3.2 - d, 0, 1);
+        } else {
+          // leaving: lifts up and drifts forward-left, fading
+          const k = -d;
+          x = -k * .45; y = k * 1.25; z = k * .55;
+          rY = -.16 + k * .25; rZ = -k * .12; s = 1 + k * .05;
+          alpha = clamp(1 - Math.max(0, k - .3) * 2.4, 0, 1); // stays solid until it is clearly on its way out
+        }
+        if (alpha <= 0) continue;
+        const settle = clamp(Math.abs(d), 0, 1);          // 0 when it's the front sheet
+        const amp = calm ? 0 : .3 + .7 * settle;           // the front sheet calms down
+        const M = mul(P, mul(V, mul(tr(x, y, z), mul(ry(rY), mul(rz(rZ), mul(rx(-.04), sc(s * 1.32)))))));
+        gl.uniformMatrix4fv(uM, false, new Float32Array(M));
+        gl.uniform1f(uT, t); gl.uniform1f(uAmp, amp); gl.uniform1f(uSeed, i * 1.7); gl.uniform1f(uA, alpha);
+        gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+        gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+      }
+      if (visible) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { rootMargin: '100px' }).observe(root);
+    addEventListener('resize', size);
+    addEventListener('scroll', kick, { passive: true });
+    size();
+
+    // Click the stack (or press Enter on the name link) to open the front project
+    cv.addEventListener('click', () => { const s = sheets[Math.round(p)]; if (s?.href) location.href = s.href; });
+  }
+</script>
+
+<style>
+  .stk { position: relative; height: calc(var(--n) * 85svh + 40svh); --open: 1; }
+  .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .gl { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+
+  .info { position: relative; height: 100%; pointer-events: none; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .it { position: absolute; right: var(--gutter); top: 50%; width: min(420px, 34vw); transform: translateY(-50%); visibility: hidden; }
+  .it.on { visibility: visible; pointer-events: auto; }
+  /* Each line slides up into place as --open goes 0 → 1, staggered */
+  .it > * { opacity: var(--open); transform: translateY(calc((1 - var(--open)) * 26px)); }
+  .it > :nth-child(2) { transform: translateY(calc((1 - var(--open)) * 34px)); }
+  .it > :nth-child(3) { transform: translateY(calc((1 - var(--open)) * 44px)); }
+  .it > :nth-child(n + 4) { transform: translateY(calc((1 - var(--open)) * 54px)); opacity: calc(var(--open) * 1.4 - .4); }
+
+  .t { margin: 0 0 14px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--world); }
+  .nm { margin: 0 0 14px; font-size: clamp(40px, 4.4vw, 68px); line-height: .95; letter-spacing: -.045em; font-weight: 500; }
+  .nm a { color: inherit; text-decoration: none; }
+  .x { margin: 0 0 18px; font-family: var(--f-serif); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+  .k { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 14px; }
+  .k b { color: var(--text); font-weight: 500; margin-right: 2px; }
+  .tg { margin: 0 0 18px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { border: 1px solid var(--line-strong); border-radius: 4px; padding: 4px 8px; font-size: 10.5px; color: var(--muted); line-height: 1; }
+  .go { font-size: 13px; color: var(--muted); }
+
+  .count { position: absolute; left: var(--gutter); bottom: 28px; margin: 0; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .count b { color: var(--text); font-weight: 400; }
+  .rail { position: absolute; left: var(--gutter); bottom: 52px; display: flex; gap: 6px; }
+  .rail i { width: 18px; height: 2px; border-radius: 2px; background: var(--line-strong); transition: background .3s, width .3s var(--ease); }
+  .rail i.on { width: 34px; background: var(--text); }
+
+  /* Narrow: stack above, details below */
+  @media (max-width: 899px) {
+    .it { top: auto; bottom: 84px; left: var(--gutter); right: var(--gutter); width: auto; transform: none; }
+    .nm { font-size: clamp(34px, 9vw, 48px); }
+    .x { font-size: 18px; margin-bottom: 12px; }
+    .tg, .go { display: none; }
+  }
+
+  /* Fallback list */
+  .plain { display: none; list-style: none; margin: 0; padding-block: 0; gap: clamp(48px, 7vw, 96px); }
+  .plain a { display: grid; gap: 10px; color: inherit; text-decoration: none; }
+  .pc { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; margin-bottom: 8px; --phw: 20%; --pht: 10%; --win-x: 18%; --win-t: 12%; }
+  .plain h3 { margin: 0; font-size: clamp(28px, 3vw, 44px); letter-spacing: -.04em; font-weight: 500; }
+  .plain .t { margin: 0; }
+  .plain .x { margin: 0; }
+  .stk.flat { height: auto; }
+  .stk.flat .pin { display: none; }
+  .stk.flat .plain { display: grid; }
+  @media (max-width: 899px) { .pc { aspect-ratio: 1.1; --phw: 34%; --win-x: 6%; --win-t: 22%; } }
+</style>

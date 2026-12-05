@@ -4,31 +4,14 @@
 // name · outcome · years on one line, metrics + outlined tags on the next (refs: Bill Guo, Grain).
 import { featured as projects, others, hasPage } from '../data/projects';
 import { Image } from 'astro:assets';
-import q1 from '../assets/work/qash/home-gbp.webp';
-import q2 from '../assets/work/qash/card.webp';
-import e1 from '../assets/work/en1/landing.webp';
-import c1 from '../assets/work/clink/hero.webp';
-import g1 from '../assets/work/glover-lite/dashboard-final.webp';
-import g2 from '../assets/work/glover-lite/airtime.webp';
-import w1 from '../assets/work/weave/home.webp';
-import w2 from '../assets/work/weave/review.webp';
-import r1 from '../assets/work/roqqu/home.webp';
-import r2 from '../assets/work/roqqu/stocks-home.webp';
+import { covers } from '../data/covers';
+import WorkStack from './WorkStack.astro';
+import WorkSplit from './WorkSplit.astro';
 
-// Each cover = a 3-colour mesh in the project's palette + real screens in premium frames.
-type Cover =
-  | { kind: 'phones'; front: ImageMetadata; back?: ImageMetadata }
-  | { kind: 'browser'; img: ImageMetadata; url: string }
-  | { kind: 'float'; img: ImageMetadata; cutout?: boolean }
-  | { kind: 'photo'; img: ImageMetadata }; // a styled product photo that fills the cover // cutout: devices with transparent background, no card behind
-const covers: Record<string, Cover> = {
-  roqqu: { kind: 'phones', front: r1, back: r2 },
-  qash: { kind: 'phones', front: q1, back: q2 },
-  en1: { kind: 'browser', img: e1, url: 'en1.ng' },
-  clink: { kind: 'float', img: c1, cutout: true },
-  'glover-lite': { kind: 'phones', front: g1, back: g2 },
-  weave: { kind: 'phones', front: w1, back: w2 },
-};
+// grid = the live layout; stack and split are the two previews at /variants/*
+interface Props { variant?: 'grid' | 'stack' | 'split' }
+const { variant = 'grid' } = Astro.props;
+
 ---
 <section id="work" class="work" aria-labelledby="work-title">
   <div class="wrap work-head">
@@ -36,7 +19,9 @@ const covers: Record<string, Cover> = {
     <p class="mono muted">{String(projects.length).padStart(2, '0')} featured · 2019 — 2026<a class="to-canvas" href="/canvas" data-mode="canvas">View as canvas ↗</a></p>
   </div>
 
-  <div class="wrap">
+  {variant === 'stack' && <WorkStack />}
+  {variant === 'split' && <WorkSplit />}
+  {variant === 'grid' && <div class="wrap">
     <ul class="cards" role="list" id="grid">
       {projects.map((p, i) => {
         // Layout (ref: Bill Guo's sequence): full · pair (wide + narrow) · caption left / image right · image left / caption right.
@@ -90,7 +75,7 @@ const covers: Record<string, Cover> = {
         );
       })}
     </ul>
-  </div>
+  </div>}
 
   <div class="wrap others" aria-labelledby="others-title">
     <h3 id="others-title" class="label">Other projects</h3>
@@ -115,7 +100,7 @@ const covers: Record<string, Cover> = {
 <script is:inline>
   (function () {
     const grid = document.getElementById('grid'), c = document.getElementById('cursor');
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!grid || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     let x = 0, y = 0, cx = 0, cy = 0, raf = null;
     const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px, ${cy}px)`; raf = requestAnimationFrame(loop); };
     grid.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; const a = e.target.closest('[data-cursor]'); if (a) c.firstChild.textContent = a.dataset.cursor; });

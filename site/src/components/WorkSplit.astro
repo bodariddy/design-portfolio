@@ -1,0 +1,130 @@
+---
+// Selected work, variant 2: "split" (ref: slsh.studio's work rows, adapted).
+// One centred cover per project with its name sitting on the image. On hover or focus the row
+// opens: the cover slides left, the name walks out into the left margin word by word, and the
+// details (meta, story, metrics) fade in on the right. Below 900px, or without hover, every row
+// is shown open and stacked: cover, name, details.
+import { featured as projects, hasPage } from '../data/projects';
+import Cover from './Cover.astro';
+---
+<div class="wrap">
+  <ul class="rows" role="list">
+    {projects.map((p, i) => {
+      const link = hasPage(p.slug);
+      const words = p.name.split(' ');
+      return (
+        <li style={`--world: var(${p.colour})`}>
+          <a class="row" href={link ? `/work/${p.slug}` : '#work'} data-open="0" aria-label={`${p.name}: ${p.story ?? p.headline}`}>
+            <div class="c"><Cover p={p} eager={i < 2} /></div>
+            <h3 class="n">{words.map((w, k) => <><span class="w">{w}</span>{k < words.length - 1 && ' '}</>)}</h3>
+            <div class="n nm" aria-hidden="true">{words.map((w, k) => <><span class="w">{w}</span>{k < words.length - 1 && ' '}</>)}</div>
+            <div class="d">
+              <svg class="a" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="1.6" /></svg>
+              <div class="l">
+                <p class="t mono">{String(p.ch).padStart(2, '0')} · {p.years} · {p.tags.join(', ')}</p>
+                <p class="x">{p.story ?? p.headline}</p>
+                {p.metrics.length > 0 && <p class="k">{p.metrics.map(m => <span><b>{m.value}</b> {m.label}</span>)}</p>}
+                <span class="go">{link ? 'View case study' : 'Case study soon'}</span>
+              </div>
+            </div>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<script>
+  // Open on hover/focus (pointer devices only), and work out where each word of the name lands
+  // in the left margin, so the words can travel there instead of the block jumping.
+  const fine = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
+  const rows = [...document.querySelectorAll<HTMLAnchorElement>('.rows .row')];
+
+  function measure() {
+    for (const row of rows) {
+      const n = row.querySelector<HTMLElement>('.n:not(.nm)')!, m = row.querySelector<HTMLElement>('.nm')!;
+      const nw = n.querySelectorAll<HTMLElement>('.w'), mw = m.querySelectorAll<HTMLElement>('.w');
+      nw.forEach((w, i) => {
+        // Both blocks are bottom-anchored, so measure each word from its block's bottom edge
+        const dx = mw[i].offsetLeft - w.offsetLeft;
+        const dy = (mw[i].offsetTop - m.offsetHeight) - (w.offsetTop - n.offsetHeight);
+        w.style.setProperty('--dx', `${dx}px`);
+        w.style.setProperty('--dy', `${dy}px`);
+      });
+    }
+  }
+  function setOpen(row: HTMLElement, v: boolean) { row.dataset.open = v ? '1' : '0'; }
+
+  for (const row of rows) {
+    row.addEventListener('pointerenter', () => fine.matches && setOpen(row, true));
+    row.addEventListener('pointerleave', () => setOpen(row, false));
+    row.addEventListener('focus', () => setOpen(row, true));
+    row.addEventListener('blur', () => setOpen(row, false));
+  }
+  measure();
+  addEventListener('resize', measure);
+  document.fonts?.ready.then(measure);
+</script>
+
+<style>
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(64px, 8vw, 120px); }
+
+  .row {
+    --cw: 44; --cl: 28; --sh: 7; --ns: 2.8;
+    --e: cubic-bezier(.2, .8, .2, 1);
+    --cover-ink: #f6f3ee;
+    position: relative; display: block; width: 100%; aspect-ratio: 2.84 / 1; container-type: inline-size;
+    color: var(--text); text-decoration: none; outline: none;
+    /* cover sizing (see Cover.astro) */
+    --phw: 27%; --pht: 10%; --win-x: 9%; --win-t: 20%;
+  }
+
+  .c { position: absolute; top: 0; left: calc(var(--cl) * 1cqw); width: calc(var(--cw) * 1cqw); height: 100%; z-index: 1;
+    border-radius: 14px; overflow: hidden; transition: transform .6s var(--e) .08s; }
+  .row[data-open='1'] .c { transform: translateX(calc(var(--sh) * -1cqw)); transition: transform .75s var(--e) .14s; }
+  .row:focus-visible .c { outline: 2px solid var(--text); outline-offset: 6px; }
+
+  /* Name: starts on the cover (bottom-left, light), walks to the left margin (dark) when open */
+  .n { position: absolute; left: 4cqw; bottom: 0; margin: 0; z-index: 2; pointer-events: none;
+    max-width: calc(var(--cw) * 1cqw - 48px);
+    font-family: var(--f-body); font-size: calc(var(--ns) * 1cqw); line-height: 1.02; letter-spacing: -.03em; font-weight: 500;
+    color: var(--cover-ink); text-shadow: 0 1px 18px rgba(0, 0, 0, .25);
+    transform: translate(calc((var(--cl) - 4) * 1cqw + 24px), -22px);
+    transition: transform .6s var(--e) .05s, color .4s ease .1s, text-shadow .4s; }
+  .row[data-open='1'] .n { transform: none; color: var(--text); text-shadow: none; transition: transform .8s var(--e) .2s, color .5s ease .25s, text-shadow .3s; }
+  .n .w { display: inline-block; transition: transform .6s var(--e) .05s; }
+  .row[data-open='1'] .n .w { transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: transform .8s var(--e) .2s; }
+  /* Invisible copy at the left-margin width, used only to measure where the words land */
+  .nm { visibility: hidden; transform: none !important; transition: none !important; max-width: calc((var(--cl) - var(--sh) - 6) * 1cqw); }
+  .nm .w { transform: none !important; transition: none !important; }
+
+  /* Details, right of the cover */
+  .d { position: absolute; top: 0; bottom: 0; right: 4cqw; left: calc((var(--cl) + var(--cw) - var(--sh) + 3) * 1cqw);
+    z-index: 2; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+  .d > * { opacity: 0; transform: translateY(10px); transition: opacity .18s ease, transform .25s ease; }
+  .row[data-open='1'] .d > * { opacity: 1; transform: none; transition: opacity .5s ease, transform .7s var(--e); }
+  .row[data-open='1'] .d .a { transition-delay: .42s; }
+  .row[data-open='1'] .d .l { transition-delay: .5s; }
+  .a { width: 22px; height: 22px; margin-top: 4px; color: var(--text); }
+  .l { display: grid; gap: 14px; }
+  .t { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+  .x { margin: 0; font-family: var(--f-serif); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.25; letter-spacing: -.01em; max-width: 30ch; text-wrap: balance; }
+  .k { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 14px; }
+  .k b { color: var(--text); font-weight: 500; margin-right: 2px; }
+  .go { font-size: 14px; font-weight: 600; }
+
+  /* Small screens and touch: stacked and always open */
+  @media (max-width: 899px), (hover: none) {
+    .row { aspect-ratio: auto; container-type: normal; display: grid; gap: 0; --phw: 30%; --pht: 12%; --win-x: 7%; --win-t: 18%; }
+    .c { position: relative; left: 0; width: 100%; aspect-ratio: 1.25; transform: none !important; margin-bottom: 16px; }
+    .n { position: static; transform: none !important; max-width: none; font-size: clamp(26px, 6vw, 36px); color: var(--text); text-shadow: none; margin-bottom: 12px; }
+    .n .w { transform: none !important; }
+    .nm { display: none; }
+    .d { position: static; display: grid; gap: 0; }
+    .d > * { opacity: 1 !important; transform: none !important; }
+    .a { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .c, .n, .n .w, .d > * { transition-duration: .01s !important; transition-delay: 0s !important; }
+  }
+</style>
