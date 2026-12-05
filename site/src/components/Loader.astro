@@ -61,8 +61,8 @@
         }
         el.classList.add('out');             // panel lifts
         root.classList.remove('is-loading');
-        root.classList.add('intro-done');
-        setTimeout(function () { el.remove(); }, 1100);
+        root.classList.add('intro-done', 'intro-fly');
+        setTimeout(function () { el.remove(); root.classList.remove('intro-fly'); }, 1100);
       }, 420);
     }
     function skip() { p = 100; num.textContent = '100'; el.style.setProperty('--p', 1); finish(); }
@@ -102,5 +102,5 @@
 
   /* Hide the real nav signature while the loader's copy is flying into its place */
   :global(html.is-loading .wordmark) { opacity: 0; }
-  :global(html.intro-done .wordmark) { transition: opacity .3s .7s; }
+  :global(html.intro-fly .wordmark) { transition: opacity .3s .7s; } /* only while the signature lands */
 </style>
