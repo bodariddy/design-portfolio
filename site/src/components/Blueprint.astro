@@ -56,21 +56,21 @@
     const oy = -(sy % DOT);
     for (let y = oy + DOT / 2; y < H; y += DOT) {
       for (let x = DOT / 2; x < W; x += DOT) {
-        let a = 0.05;
+        let a = 0.035;
         for (let i = 0; i < trail.length; i++) {
           const p = trail[i], dx = x - p.x, dy = y - p.y, d2 = dx * dx + dy * dy;
           if (d2 > R * R) continue;
           const k = (1 - Math.sqrt(d2) / R) ** 1.6 * (1 - (now - p.t) / LIFE);
           if (k > a) a = k;
         }
-        const alpha = Math.min(0.05 + a * 0.5, 0.55);
+        const alpha = Math.min(0.035 + a * 0.36, 0.4);
         ctx.fillStyle = `rgba(${ink},${alpha})`;
         ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
       }
     }
 
     // Lines, broken around each meeting point
-    ctx.fillStyle = `rgba(${ink},.075)`;
+    ctx.fillStyle = `rgba(${ink},.055)`;
     for (const x of cols.slice(1, -1)) {
       for (let i = 0; i < rows.length - 1; i++) {
         const a = rows[i] + GAP, b = rows[i + 1] - GAP;
@@ -86,7 +86,7 @@
       }
     }
     // Crosses
-    ctx.fillStyle = `rgba(${ink},.3)`;
+    ctx.fillStyle = `rgba(${ink},.22)`;
     for (const x of cols) {
       const cx = Math.round(Math.min(Math.max(x, 10), W - 10));
       for (const y of rows) {
