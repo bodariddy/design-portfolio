@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Loader from '../components/Loader.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import Nav from '../components/Nav.astro';
 import Experience from '../components/Experience.astro';
@@ -19,7 +18,6 @@ const email = site.email;
       } catch {}
     })();
   </script>
-  <Loader />
 
   <Nav />
 
