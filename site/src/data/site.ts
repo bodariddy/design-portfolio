@@ -13,7 +13,7 @@ export const experience: [string, string, string, string][] = [
   ['2023 — 2026', 'Roqqu', 'Senior Product Designer', '+18% successful trade completion'],
   ['2023 — 2026', 'EN1', 'Senior Product Designer · Contract', '6 products, 0 → 1'],
   ['2022 — 2023', 'Glover', 'Senior Product Designer', '+30% revenue'],
-  ['2021 — 2022', 'Clink', 'Co-founder & Product Designer · Contract', '+20% conversion'],
+  ['2021 — 2022', 'Clink', 'Co-founder & Product Designer', '+20% conversion'],
   ['2021 — 2022', 'STEMuli · US', 'Product Designer · Contract', '+25% retention'],
   ['2019 — 2023', 'Sterling Bank · Edubanc', 'Product Designer · Contract', 'NGN 45M+ in transactions'],
 ];
