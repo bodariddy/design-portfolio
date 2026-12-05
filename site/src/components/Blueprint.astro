@@ -24,9 +24,27 @@
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true;
   }
 
+  // Keep the grid out from behind text: one hole per rendered line of text (and per button),
+  // padded a little, so lines and dots stop short of the words instead of running through them.
+  const PAD = 12;
+  const CLEAR = 'main :is(h1, h2, h3, p, .btn, .who, .yrs, .work-head .mono, .work-head a)';
+  function holes() {
+    const out: DOMRect[] = [];
+    const range = document.createRange();
+    document.querySelectorAll(CLEAR).forEach((el) => {
+      const box = el.getBoundingClientRect();
+      if (box.bottom < -PAD || box.top > H + PAD || !box.width) return;
+      if (el.matches('.btn')) { out.push(box); return; }
+      range.selectNodeContents(el);
+      for (const r of range.getClientRects()) if (r.width > 1) out.push(r);
+    });
+    return out;
+  }
+
   function draw(now: number) {
     const sy = scrollY;
     ctx.clearRect(0, 0, W, H);
+
     const cols = [0, W / 4, W / 2, (3 * W) / 4, W];
     const rows: number[] = [];
     for (let y = -(sy % ROW); y <= H + ROW; y += ROW) rows.push(y);
@@ -76,6 +94,7 @@
         ctx.fillRect(cx, cy - ARM, 1, ARM * 2 + 1);
       }
     }
+    for (const r of holes()) ctx.clearRect(r.left - PAD, r.top - PAD / 2, r.width + PAD * 2, r.height + PAD);
     return trail.length > 0;
   }
 
@@ -90,6 +109,9 @@
 
   readInk(); size(); kick();
   addEventListener('resize', () => { size(); kick(); });
+  addEventListener('load', kick);
+  document.fonts?.ready.then(kick);
+  setTimeout(kick, 1500); // after the hero's entrance settles
   addEventListener('scroll', kick, { passive: true });
   new MutationObserver(() => { readInk(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readInk(); kick(); });
