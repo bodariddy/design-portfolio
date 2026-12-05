@@ -4,6 +4,7 @@
 // → body chapters in a narrow centred column, media on soft gold plates → up next. A sticky chapter navigator sits at the bottom.
 import Base from './Base.astro';
 import Nav from '../components/Nav.astro';
+import Blueprint from '../components/Blueprint.astro';
 import Contact from '../components/Contact.astro';
 import { projects, hasPage } from '../data/projects';
 import { Image } from 'astro:assets';
@@ -38,6 +39,7 @@ const outcome = results.slice(0, 2).map(r => `${r.value} ${r.label}`).join(' · 
 <Base title={`${p.name}: ${title} · Tosin Lasisi`} description={sub}>
   <div style={`--world: var(${p.colour})`}>
     <Nav />
+    <Blueprint />
     <main id="main">
       <!-- HERO: centred title left, device on a gold plate bleeding right -->
       <header class="c-hero" data-chapter="Overview">
