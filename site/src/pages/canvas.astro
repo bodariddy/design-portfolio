@@ -2,7 +2,6 @@
 // PROTOTYPE: the homepage as a Figma-style canvas. Drag to pan, scroll/pinch to zoom.
 // Everything is real DOM (links, text) so it stays accessible; "List view" goes back to the classic homepage.
 import Base from '../layouts/Base.astro';
-import Terminal from '../components/Terminal.astro';
 import { Image } from 'astro:assets';
 import { featured, others } from '../data/projects';
 import { site, experience } from '../data/site';
@@ -58,11 +57,6 @@ const notes = [
           <p class="sub">Senior Product Designer with seven years across crypto, fintech and platforms in Africa and beyond. I take products from first discovery to launch, test ideas in real builds, and measure the result.</p>
           <div class="ctas"><a class="btn btn-solid" href={`mailto:${site.email}`}>Get in touch</a><a class="btn" href={site.cv}>Download CV</a></div>
         </section>
-
-        <!-- TERMINAL -->
-        <div class="item term" style="left:2140px;top:760px" data-label="TL·PAY terminal">
-          <Terminal />
-        </div>
 
         <!-- PROJECTS -->
         {featured.map(p => {
@@ -182,7 +176,7 @@ const notes = [
     const bbox = els => { const rs = els.map(rectOf); const l = Math.min(...rs.map(r => r.l)), t = Math.min(...rs.map(r => r.t)), r = Math.max(...rs.map(r => r.l + r.w)), b = Math.max(...rs.map(r => r.t + r.h)); return { l, t, w: r - l, h: b - t }; };
     const fitAll = (d) => flyTo(...frame(bbox(items.filter(i => !i.classList.contains('tag'))), 40), d);
     const goHome = (d) => {
-      const home = [board.querySelector('[data-home]'), board.querySelector('.term')];
+      const home = [board.querySelector('[data-home]')];
       flyTo(...frame(bbox(home), innerWidth < 700 ? 16 : 80, 1), d);
     };
 
@@ -284,7 +278,6 @@ const notes = [
   .intro h1 .serif { font-weight: 400; color: var(--accent-text); }
   .sub { font-size: 20px; color: var(--muted); max-width: 30em; margin: 22px 0 26px; }
   .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-  .term { width: 360px; }
 
   /* Project cards */
   .card { width: 460px; padding: 7px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 30px 50px -34px rgba(0,0,0,.45); }

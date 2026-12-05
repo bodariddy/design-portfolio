@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Loader from '../components/Loader.astro';
-import Terminal from '../components/Terminal.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import Nav from '../components/Nav.astro';
 import Experience from '../components/Experience.astro';
@@ -36,9 +35,6 @@ const email = site.email;
           <a class="btn" href={`mailto:${email}`}>Get in touch</a>
         </div>
       </div>
-      <div class="hero-object">
-        <Terminal />
-      </div>
     </section>
 
     <WorkGrid />
@@ -50,18 +46,16 @@ const email = site.email;
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; min-height: calc(100svh - 68px); padding-block: 24px 40px; }
-  @media (min-width: 900px) { .hero { padding-top: 96px; min-height: 100svh; } }
+  .hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: 72svh; padding-block: 120px 24px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 99px; padding: 6px 12px; margin: 0 0 28px; }
   .live { width: 8px; height: 8px; border-radius: 50%; background: #2fb36a; box-shadow: 0 0 0 0 #2fb36a88; animation: ping 2s infinite; }
   @keyframes ping { 70% { box-shadow: 0 0 0 8px #2fb36a00 } 100% { box-shadow: 0 0 0 0 #2fb36a00 } }
-  h1 { margin: 0; font-size: clamp(44px, 6.2vw, 96px); line-height: .95; letter-spacing: -.055em; font-weight: 500; max-width: 11ch; }
+  h1 { margin: 0; font-size: clamp(48px, 8.4vw, 136px); line-height: .92; letter-spacing: -.055em; font-weight: 500; max-width: 12ch; }
   h1 .serif { font-weight: 400; letter-spacing: -.025em; color: var(--accent-text); }
   .sub { font-size: clamp(17px, 1.4vw, 20px); max-width: 46ch; color: var(--muted); margin: 26px 0 30px; }
   .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 32px; gap: 8px; }
-    .hero-object { order: 2; }
+    .hero { min-height: auto; padding-top: 48px; }
   }
 
   :global(.exp) { padding-top: var(--section); }
