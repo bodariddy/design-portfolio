@@ -17,10 +17,11 @@ const { title = 'Where I’ve been' } = Astro.props;
 </section>
 
 <style>
-  .exp { padding-bottom: clamp(80px, 10vw, 140px); }
+  /* Same solid band as Other projects, so the blueprint grid stays out of the list */
+  .exp { padding-block: clamp(16px, 2vw, 32px) clamp(80px, 10vw, 140px); background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
   h2 { font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; letter-spacing: -.02em; margin: 0 0 clamp(20px, 3vw, 40px); }
   ol { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: clamp(18px, 2vw, 26px) 0; font-size: clamp(17px, 1.5vw, 22px); letter-spacing: -.015em; }
+  li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: clamp(18px, 2vw, 26px) 0; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.5vw, 22px); letter-spacing: -.015em; }
   .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; }
   .who strong { font-weight: 500; }
   .role, .yrs { color: var(--muted); }
