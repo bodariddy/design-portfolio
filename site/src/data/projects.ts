@@ -153,7 +153,7 @@ export const projects: Project[] = [
     name: 'Edubanc',
     headline: 'School-fee loans, teacher training and school banking for Sterling Bank',
     tags: ['EdTech', 'Banking', 'Web + Mobile + Admin'],
-    years: '2019 – 2021',
+    years: '2019 – 2023',
     colour: '--w-edubanc',
     metrics: [
       { value: 'NGN 45M+', label: 'in transactions' },
