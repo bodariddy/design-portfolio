@@ -12,9 +12,11 @@
   const ROW = 300, DOT = 20, R = 190, LIFE = 1300, GAP = 9, ARM = 5;
   // Ripple: ring spacing (2π / WAVE_K ≈ 40px), how fast rings travel, how far dots get pushed (px),
   // and how bright the crests get (gain, cap).
-  let WAVE_K = 0.16, WAVE_W = 9, PUSH = 3.2, GAIN = 0.3, CAP = 0.3;
+  let WAVE_K = 0.16, WAVE_W = 9, PUSH = 3.2, GAIN = 0.3, CAP = 0.3, WAVY = false;
   // Previews: ?ripple=<name> tries one change at a time (see /variants/ripple)
-  const PRESETS: Record<string, Partial<{ WAVE_K: number; WAVE_W: number; PUSH: number; GAIN: number; CAP: number }>> = {
+  // WAVY = false: a plain soft glow that follows the cursor. ?ripple=wave brings the rings back.
+  const PRESETS: Record<string, Partial<{ WAVE_K: number; WAVE_W: number; PUSH: number; GAIN: number; CAP: number; WAVY: boolean }>> = {
+    wave: { WAVY: true },                 // the ripple version
     tight: { WAVE_K: 0.22 },              // rings closer still (~30px apart)
     wide: { WAVE_K: 0.105 },              // the earlier spacing (~60px)
     fast: { WAVE_W: 15 },                 // the earlier speed
@@ -25,7 +27,7 @@
     softer: { GAIN: 0.22, CAP: 0.22 },
   };
   const preset = PRESETS[new URLSearchParams(location.search).get('ripple') ?? ''];
-  if (preset) ({ WAVE_K = WAVE_K, WAVE_W = WAVE_W, PUSH = PUSH, GAIN = GAIN, CAP = CAP } = preset);
+  if (preset) ({ WAVE_K = WAVE_K, WAVE_W = WAVE_W, PUSH = PUSH, GAIN = GAIN, CAP = CAP, WAVY = WAVY } = preset);
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, dpr = 1, ink = '0,0,0', dirty = true;
@@ -79,10 +81,10 @@
           if (d2 > R * R) continue;
           const d = Math.sqrt(d2), age = (now - p.t) / LIFE;
           const env = (1 - d / R) ** 1.3 * (1 - age);           // fades with distance and age
-          const wave = Math.sin(d * WAVE_K - age * WAVE_W);     // rings moving outward
+          const wave = WAVY ? Math.sin(d * WAVE_K - age * WAVE_W) : 1; // rings moving outward, or a plain glow
           const k = env * (0.35 + 0.65 * Math.max(wave, 0));    // bright on the crests, dim in the troughs
           if (k > a) a = k;
-          if (d > 0.5) { const push = env * wave * PUSH / d; ox += dx * push; oyy += dy * push; }
+          if (WAVY && d > 0.5) { const push = env * wave * PUSH / d; ox += dx * push; oyy += dy * push; }
         }
         const alpha = Math.min(0.035 + a * GAIN, CAP);
         const sz = 1.5 + a * 1.4;
