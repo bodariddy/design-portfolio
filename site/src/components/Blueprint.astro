@@ -12,15 +12,15 @@
   const ROW = 300, DOT = 20, R = 190, LIFE = 1300, GAP = 9, ARM = 5;
   // Ripple: ring spacing (2π / WAVE_K ≈ 40px), how fast rings travel, how far dots get pushed (px),
   // and how bright the crests get (gain, cap).
-  let WAVE_K = 0.16, WAVE_W = 9, PUSH = 3.2, GAIN = 0.3, CAP = 0.3, WAVY = false;
+  let WAVE_K = 0.16, WAVE_W = 3.5, PUSH = 3.2, GAIN = 0.3, CAP = 0.3, WAVY = true;
   // Previews: ?ripple=<name> tries one change at a time (see /variants/ripple)
-  // WAVY = false: a plain soft glow that follows the cursor. ?ripple=wave brings the rings back.
+  // WAVY = false is a plain soft glow with no rings (?ripple=no-wave).
   const PRESETS: Record<string, Partial<{ WAVE_K: number; WAVE_W: number; PUSH: number; GAIN: number; CAP: number; WAVY: boolean }>> = {
-    wave: { WAVY: true },                 // the ripple version
+    'no-wave': { WAVY: false },           // plain glow, no rings
     tight: { WAVE_K: 0.22 },              // rings closer still (~30px apart)
     wide: { WAVE_K: 0.105 },              // the earlier spacing (~60px)
-    fast: { WAVE_W: 15 },                 // the earlier speed
-    slow: { WAVE_W: 6 },                  // slower still
+    fast: { WAVE_W: 9 },                  // the earlier speed
+    slow: { WAVE_W: 2 },                  // slower still
     'more-push': { PUSH: 6.5 },           // dots pushed further
     'less-push': { PUSH: 1.2 },           // dots barely move, mostly a light ripple
     brighter: { GAIN: 0.42, CAP: 0.42 }, // the previous default
