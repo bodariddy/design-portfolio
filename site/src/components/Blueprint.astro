@@ -9,7 +9,9 @@
 <script>
   const cv = document.getElementById('blueprint') as HTMLCanvasElement;
   const ctx = cv.getContext('2d')!;
-  const ROW = 300, DOT = 20, R = 150, LIFE = 900, GAP = 9, ARM = 5;
+  const ROW = 300, DOT = 20, R = 190, LIFE = 1300, GAP = 9, ARM = 5;
+  // Ripple: ring spacing (2π / WAVE_K ≈ 60px), how fast rings travel, how far dots get pushed (px)
+  const WAVE_K = 0.105, WAVE_W = 15, PUSH = 3.2;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, dpr = 1, ink = '0,0,0', dirty = true;
@@ -51,21 +53,27 @@
     const rows: number[] = [];
     for (let y = -(sy % ROW); y <= H + ROW; y += ROW) rows.push(y);
 
-    // Dots: faint everywhere, brighter near recent cursor positions
+    // Dots: faint everywhere. Each recent cursor point sends out rings that travel outward and
+    // fade: dots on a crest brighten, grow and get pushed along the ring, so the grid ripples.
     while (trail.length && now - trail[0].t > LIFE) trail.shift();
     const oy = -(sy % DOT);
     for (let y = oy + DOT / 2; y < H; y += DOT) {
       for (let x = DOT / 2; x < W; x += DOT) {
-        let a = 0.035;
+        let a = 0, ox = 0, oyy = 0;
         for (let i = 0; i < trail.length; i++) {
           const p = trail[i], dx = x - p.x, dy = y - p.y, d2 = dx * dx + dy * dy;
           if (d2 > R * R) continue;
-          const k = (1 - Math.sqrt(d2) / R) ** 1.6 * (1 - (now - p.t) / LIFE);
+          const d = Math.sqrt(d2), age = (now - p.t) / LIFE;
+          const env = (1 - d / R) ** 1.3 * (1 - age);           // fades with distance and age
+          const wave = Math.sin(d * WAVE_K - age * WAVE_W);     // rings moving outward
+          const k = env * (0.35 + 0.65 * Math.max(wave, 0));    // bright on the crests, dim in the troughs
           if (k > a) a = k;
+          if (d > 0.5) { const push = env * wave * PUSH / d; ox += dx * push; oyy += dy * push; }
         }
-        const alpha = Math.min(0.035 + a * 0.36, 0.4);
+        const alpha = Math.min(0.035 + a * 0.62, 0.62);
+        const sz = 1.5 + a * 1.4;
         ctx.fillStyle = `rgba(${ink},${alpha})`;
-        ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+        ctx.fillRect(x + ox - sz / 2, y + oyy - sz / 2, sz, sz);
       }
     }
 
