@@ -1,0 +1,48 @@
+---
+// Playground for the background's cursor ripple: mostly empty page, one button per preset.
+// Not linked from the site.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Blueprint from '../../components/Blueprint.astro';
+
+const options = [
+  ['', 'Current'],
+  ['tight', 'Rings closer'],
+  ['wide', 'Rings further apart'],
+  ['fast', 'Faster'],
+  ['slow', 'Slower'],
+  ['more-push', 'More push'],
+  ['less-push', 'Less push'],
+  ['brighter', 'Brighter'],
+  ['softer', 'Softer'],
+];
+---
+<Base title="Ripple options · Tosin Lasisi">
+  <Nav />
+  <Blueprint />
+  <main class="wrap play">
+    <div class="head">
+      <p class="label">Background ripple · move your mouse anywhere</p>
+      <h1 id="now">Current</h1>
+    </div>
+    <nav class="opts" aria-label="Ripple options">
+      {options.map(([k, label]) => <a class="btn" href={k ? `?ripple=${k}` : '?'} data-k={k}>{label}</a>)}
+    </nav>
+  </main>
+</Base>
+
+<script is:inline>
+  (function () {
+    var k = new URLSearchParams(location.search).get('ripple') || '';
+    document.querySelectorAll('.opts a').forEach(function (a) {
+      if (a.dataset.k === k) { a.classList.add('btn-solid'); a.setAttribute('aria-current', 'true'); document.getElementById('now').textContent = a.textContent; }
+    });
+  })();
+</script>
+
+<style>
+  .play { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: 120px 40px; }
+  .head h1 { margin: 10px 0 0; font-size: clamp(36px, 4vw, 56px); font-weight: 400; letter-spacing: -.04em; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opts .btn { height: 42px; padding: 0 18px; font-size: 14px; }
+</style>
