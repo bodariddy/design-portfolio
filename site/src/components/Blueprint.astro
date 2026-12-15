@@ -12,7 +12,7 @@
   const ROW = 300, DOT = 20, R = 190, LIFE = 1300, GAP = 9, ARM = 5;
   // Ripple: ring spacing (2π / WAVE_K ≈ 60px), how fast rings travel, how far dots get pushed (px),
   // and how bright the crests get (gain, cap).
-  let WAVE_K = 0.105, WAVE_W = 15, PUSH = 3.2, GAIN = 0.62, CAP = 0.62;
+  let WAVE_K = 0.105, WAVE_W = 15, PUSH = 3.2, GAIN = 0.42, CAP = 0.42;
   // Previews: ?ripple=<name> tries one change at a time (see /variants/ripple)
   const PRESETS: Record<string, Partial<{ WAVE_K: number; WAVE_W: number; PUSH: number; GAIN: number; CAP: number }>> = {
     tight: { WAVE_K: 0.16 },              // rings closer together (~40px apart)
@@ -21,8 +21,8 @@
     slow: { WAVE_W: 9 },                  // rings travel slower
     'more-push': { PUSH: 6.5 },           // dots pushed further
     'less-push': { PUSH: 1.2 },           // dots barely move, mostly a light ripple
-    brighter: { GAIN: 0.85, CAP: 0.8 },
-    softer: { GAIN: 0.42, CAP: 0.42 },
+    brighter: { GAIN: 0.62, CAP: 0.62 }, // the earlier, stronger default
+    softer: { GAIN: 0.3, CAP: 0.3 },
   };
   const preset = PRESETS[new URLSearchParams(location.search).get('ripple') ?? ''];
   if (preset) ({ WAVE_K = WAVE_K, WAVE_W = WAVE_W, PUSH = PUSH, GAIN = GAIN, CAP = CAP } = preset);
