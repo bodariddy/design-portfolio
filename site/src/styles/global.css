@@ -234,14 +234,32 @@ img { max-width: 100%; display: block; }
   /* Case hero: no viewport-tall block, and keep the media inside the page */
   .c-hero { min-height: 0 !important; padding-block: 72px 24px !important; break-inside: avoid; }
 
-  /* Screen strips scroll sideways on screen; in print they wrap into rows of four */
-  .strip .track { flex-wrap: wrap !important; overflow: visible !important; row-gap: 28px !important; }
-  .strip .shot { flex: 0 0 calc((100% - 4 * 20px) / 5) !important; }
-  .strip .track { column-gap: 20px !important; }
+  /* Screen strips scroll sideways on screen; in print they wrap into even rows (no lone screen on a row):
+     up to 6 screens sit on one row, more split into two rows */
+  .strip .track { --per: 5; flex-wrap: wrap !important; overflow: visible !important; gap: 22px 18px !important; padding-bottom: 0 !important; }
+  .strip .track:has(> .shot:nth-child(6):last-child) { --per: 6; }
+  .strip .track:has(> .shot:nth-child(7):last-child), .strip .track:has(> .shot:nth-child(8):last-child) { --per: 4; }
+  .strip .track:has(> .shot:nth-child(9):last-child), .strip .track:has(> .shot:nth-child(10):last-child) { --per: 5; }
+  .strip .track:has(> .shot:nth-child(11)) { --per: 6; }
+  .strip .shot { flex: 0 0 calc((100% - (var(--per) - 1) * 18px) / var(--per)) !important; }
+
+  /* Screen-sized spacing is too generous on paper */
+  .c-hero { padding-block: 24px 8px !important; }
+  .c-intro { padding-block: 40px 16px !important; }
+  .c-over { padding-block: 24px !important; }
+  .results { margin-top: 28px !important; }
+  .case-body .sec { padding-block: 16px !important; }
+  .case-body .part { padding-top: 40px !important; padding-bottom: 12px !important; }
+  .case-body .decision { padding-block: 28px 8px !important; }
+  /* No gold plates on paper: a plate split across two pages fills the rest of the first page with gold.
+     Screens sit straight on the page instead. */
+  .case-body .wrap-bleed, .case-body .duo, .case-body .grid3, .case-body .wide { margin-block: 8px 24px !important; padding: 0 !important; background: none !important; border-radius: 0 !important; }
+  .case-body .wrap-bleed { overflow: visible !important; }  /* clipped boxes cannot split across pages */
 
   /* Keep blocks whole and headings with what follows */
-  h1, h2, h3, h4, .label, .mono { break-after: avoid; }
+  h1, h2, h3, h4, .label, p.mono { break-after: avoid; }
+  .case-body .d-head { break-inside: avoid; }
   /* Small blocks stay whole; big media plates may split between rows so pages don't go half empty */
-  p, li, img, blockquote, dl, tr, figcaption, .shot, .results, .kpis, .d-cols > *, .d-decision, .decision,
+  p, li, img, blockquote, dl, tr, figcaption, .shot, .results, .kpis, .d-cols > *, .d-decision, .case-body .part,
   .ba, .bframe, .photo, .panel, .iwall > *, .stage { break-inside: avoid; }
 }
