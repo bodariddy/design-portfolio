@@ -1,0 +1,61 @@
+---
+// Cover for the portfolio PDF (scripts/portfolio-pdf.cjs). One A4-shaped page, not linked from the site.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { projects, hasPage } from '../../data/projects';
+const work = [...projects.filter(p => p.featured !== false), ...projects.filter(p => p.featured === false)].filter(p => hasPage(p.slug));
+const year = new Date().getFullYear();
+---
+<Base title="Portfolio · Tosin Lasisi">
+  <main class="sheet">
+    <header class="top">
+      <span class="sign">Tosin Lasisi</span>
+      <span class="mono">Portfolio · {year}</span>
+    </header>
+
+    <section class="intro">
+      <p class="label">Senior Product Designer</p>
+      <h1>I design how <span class="serif">money</span> moves.</h1>
+      <p class="sub">Senior Product Designer with seven years across crypto, fintech and platforms. Most recently I designed crypto, stocks and futures at Roqqu. Before that I built the digital platform for EN1 from the ground up, and school banking at Sterling Bank. I take products from first discovery to launch, test ideas in real builds, and measure the result.</p>
+    </section>
+
+    <section class="list">
+      <p class="label">Inside</p>
+      <ol role="list">
+        {work.map((p, i) => (
+          <li data-slug={p.slug}>
+            <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="nm">{p.name}</span>
+            <span class="hl">{p.headline}</span>
+            <span class="yr mono">{p.years}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <footer class="foot mono">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.linkedin}>LinkedIn</a>
+      <a href="https://tosin-design-portfolio.vercel.app">tosin-design-portfolio.vercel.app</a>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .sheet { box-sizing: border-box; width: 1200px; height: 1560px; overflow: hidden; margin: 0 auto; padding: 24px 72px 8px; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .sign { font: 400 48px/1 var(--f-sign); }
+  .mono { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .intro { margin-top: 180px; }
+  h1 { font-family: var(--f-display); font-weight: 400; font-size: 112px; line-height: .98; letter-spacing: -.035em; margin: 18px 0 36px; max-width: 900px; }
+  .serif { font-style: italic; }
+  .sub { font-size: 21px; line-height: 1.5; max-width: 760px; color: var(--muted); margin: 0; }
+  .list { margin-top: auto; }
+  ol { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  li { display: grid; grid-template-columns: 48px 180px 1fr auto; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .nm { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+  .hl { font-size: 16px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; margin-top: 56px; }
+  .foot a { color: inherit; text-decoration: none; }
+  @media screen { :global(body) { padding-block: 40px; } }
+</style>

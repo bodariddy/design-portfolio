@@ -1,0 +1,53 @@
+---
+// Closing page for the portfolio PDF (scripts/portfolio-pdf.cjs): experience and contact. Not linked from the site.
+import Base from '../../layouts/Base.astro';
+import { site, experience } from '../../data/site';
+---
+<Base title="Portfolio · Tosin Lasisi">
+  <main class="sheet">
+    <section>
+      <p class="label">Where I’ve been</p>
+      <ol role="list">
+        {experience.map(([y, c, r]) => (
+          <li>
+            <span class="who"><strong>{c}</strong><span class="role">{r}</span></span>
+            <span class="yrs">{y.replace(' — ', ' to ')}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="contact">
+      <p class="label">Contact</p>
+      <h2>Hiring a senior <span class="serif">product designer?</span></h2>
+      <p class="sub">I’m looking for my next full-time role on a team building products people rely on.</p>
+      <ul role="list" class="links">
+        <li><span class="mono">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><span class="mono">LinkedIn</span><a href={site.linkedin}>{site.linkedin.replace('https://www.', '').replace(/\/$/, '')}</a></li>
+        <li><span class="mono">Website</span><a href="https://tosin-design-portfolio.vercel.app">tosin-design-portfolio.vercel.app</a></li>
+      </ul>
+    </section>
+
+    <footer class="sign">Tosin Lasisi</footer>
+  </main>
+</Base>
+
+<style>
+  .sheet { box-sizing: border-box; width: 1200px; height: 1560px; overflow: hidden; margin: 0 auto; padding: 24px 72px 8px; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+  ol, ul { list-style: none; margin: 16px 0 0; padding: 0; }
+  ol { border-top: 1px solid var(--line-strong); }
+  ol li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 21px; letter-spacing: -.015em; }
+  .who { display: flex; align-items: baseline; gap: 14px; }
+  .who strong { font-weight: 500; }
+  .role, .yrs { color: var(--muted); }
+  .yrs { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .contact { margin-top: auto; }
+  h2 { font-family: var(--f-display); font-weight: 400; font-size: 88px; line-height: 1; letter-spacing: -.03em; margin: 18px 0 28px; max-width: 900px; }
+  .serif { font-style: italic; }
+  .sub { font-size: 21px; line-height: 1.5; color: var(--muted); margin: 0 0 40px; }
+  .links li { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); font-size: 21px; }
+  .links a { color: inherit; text-decoration: none; }
+  .mono { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .sign { font: 400 48px/1 var(--f-sign); margin-top: 72px; text-align: right; }
+  @media screen { :global(body) { padding-block: 40px; } }
+</style>
