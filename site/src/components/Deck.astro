@@ -62,7 +62,7 @@ const H = level;
               <div class:list={['dk-media', c.media.kind]}>
                 {c.media.kind === 'cover'
                   ? <Cover p={c.media.p} />
-                  : <div class="dk-shots">{c.media.shots.map(s => <div class="dk-shot"><Image src={s.src} alt={s.alt} widths={[260, 480]} sizes="220px" loading="lazy" /></div>)}</div>}
+                  : <div class="dk-shots" style={(() => { const n = c.media.shots.length, r = n > 4 ? 2 : 1; return `--k:${Math.ceil(n / r)};--r:${r}`; })()}>{c.media.shots.map(s => <div class="dk-shot"><Image src={s.src} alt={s.alt} widths={[260, 480]} sizes="220px" loading="lazy" /></div>)}</div>}
               </div>
             </li>
           ))}
@@ -129,10 +129,10 @@ const H = level;
   .dk-media { position: relative; min-width: 0; overflow: hidden; }
   .dk-media.cover { --phw: 34%; --pht: 12%; --win-x: 8%; --win-t: 16%; }
   .dk-media.shots { background: rgba(0,0,0,.16); container-type: size; display: grid; place-items: center; }
-  .dk-shots { --k: 4; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 0 6cqw; }
-  .dk-shots:has(> :nth-child(3):last-child) { --k: 3; }
-  /* As tall as fits: 78% of the media height, or the width shared by the screens (390 × 844 frames) */
-  .dk-shot { flex: 0 0 auto; height: min(78cqh, (100cqw - 12cqw - (var(--k) - 1) * 12px) / var(--k) * 2.164); aspect-ratio: 390 / 844; border-radius: 18px; overflow: hidden; background: #000;
+  /* One row of up to four screens, or two even rows for more. Each screen is as tall as fits:
+     its share of 78% of the media height, or of the media width (390 × 844 frames). */
+  .dk-shots { display: grid; grid-template-columns: repeat(var(--k), auto); gap: 12px; justify-content: center; align-content: center; padding: 0 6cqw; }
+  .dk-shot { height: min((78cqh - (var(--r) - 1) * 12px) / var(--r), (100cqw - 12cqw - (var(--k) - 1) * 12px) / var(--k) * 2.164); aspect-ratio: 390 / 844; border-radius: 18px; overflow: hidden; background: #000;
     box-shadow: 0 24px 40px -24px rgba(0,0,0,.6); }
   .dk-shot :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 

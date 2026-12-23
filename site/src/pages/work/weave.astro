@@ -1,5 +1,6 @@
 ---
 import Case from '../../layouts/Case.astro';
+import Deck, { type DeckCard } from '../../components/Deck.astro';
 import Screens from '../../components/case/Screens.astro';
 import Draft from '../../components/case/Draft.astro';
 import { Image } from 'astro:assets';
@@ -26,6 +27,18 @@ const collect = [
   { src: s('pool-goal'), alt: 'Pool goal progress for fixing the estate road', cap: 'Goals with live progress and contributors' },
   { src: s('pay-due'), alt: 'Pay a due via bank transfer', cap: 'Pay by transfer: it’s matched automatically' },
   { src: s('dark-you'), alt: 'Profile settings in dark mode', cap: 'Full dark mode' },
+];
+// Chapters shown as a card deck (ref: nordsecurity.com). Text and screens are the chapters' own, unchanged.
+const chapters: DeckCard[] = [
+  { colour: 'color-mix(in oklab, var(--w-weave) 74%, #0b0b0b)', eyebrow: "Decision 01", title: "A Purse, not a personal account",
+    rows: [{ label: "Insight", text: "The problem wasn’t moving money. It was that group money had no home of its own." }, { label: "Decision", text: "Every group gets a Purse with its own account number, which can hold several pools (dues, a road repair, a bill) each with its own balance. People join by invite and sign in with a passkey." }, { label: "Principle", text: "Give group money a home", big: true }],
+    media: { kind: 'shots', shots: start } },
+  { colour: 'color-mix(in oklab, var(--w-weave) 62%, #0b0b0b)', eyebrow: "Decision 02", title: "No one spends alone",
+    rows: [{ label: "Insight", text: "Transparency after the fact isn’t enough. Groups want a say before money leaves." }, { label: "Decision", text: "Signatory rules (e.g. 2 of 3) on every payout and bill. Each request shows the payee, the pool, the quote attached and who has approved so far. Then a shared history where everyone sees every payment. The rule: every payment is visible to every member." }, { label: "Principle", text: "Trust, made visible", big: true }],
+    media: { kind: 'shots', shots: approve } },
+  { colour: 'color-mix(in oklab, var(--w-weave) 54%, #0b0b0b)', eyebrow: "Decision 03", title: "Collecting without chasing",
+    rows: [{ label: "Insight", text: "Organisers spend more time chasing contributions than spending them." }, { label: "Decision", text: "Four collection types (simple, flat, goal and custom). Goals show live progress and contributors. Paying a due by bank transfer is matched to the member automatically. Admins can nudge instead of chase." }, { label: "Principle", text: "Every transfer just lands", big: true }],
+    media: { kind: 'shots', shots: collect } },
 ];
 ---
 <Case
@@ -64,44 +77,8 @@ const collect = [
 
   <div class="wrap wide" data-reveal><Image src={s('how-it-works')} alt="How it works: create a Purse, add your people, collect contributions, pay with sign-off" widths={[900, 1600]} sizes="(max-width: 1440px) 94vw, 1360px" /><p class="cap">From group chat to group account in minutes: the landing page I designed</p></div>
 
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Decision 01</p>
-      <h2>A Purse, not a personal account</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">Insight</h4><p>The problem wasn’t moving money. It was that group money had no home of its own.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Every group gets a Purse with its own account number, which can hold several pools (dues, a road repair, a bill) each with its own balance. People join by invite and sign in with a passkey.</p></div>
-        <div><h4 class="mono">Principle</h4><p class="big">Give group money a home</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={start} label="Weave onboarding, home and purse screens" /></div>
-  </section>
+  <Deck id="weave-decisions" label="Weave design decisions" level="h3" tabs={[{ label: 'Chapters', cards: chapters }]} />
 
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Decision 02</p>
-      <h2>No one spends alone</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">Insight</h4><p>Transparency after the fact isn’t enough. Groups want a say before money leaves.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Signatory rules (e.g. 2 of 3) on every payout and bill. Each request shows the payee, the pool, the quote attached and who has approved so far. Then a shared history where everyone sees every payment. The rule: every payment is visible to every member.</p></div>
-        <div><h4 class="mono">Principle</h4><p class="big">Trust, made visible</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={approve} label="Weave approvals, payouts and history screens" /></div>
-  </section>
-
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Decision 03</p>
-      <h2>Collecting without chasing</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">Insight</h4><p>Organisers spend more time chasing contributions than spending them.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Four collection types (simple, flat, goal and custom). Goals show live progress and contributors. Paying a due by bank transfer is matched to the member automatically. Admins can nudge instead of chase.</p></div>
-        <div><h4 class="mono">Principle</h4><p class="big">Every transfer just lands</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={collect} label="Weave collections and payments screens" /></div>
-  </section>
 
   <section class="wrap sec">
     <p class="side mono">Reflection</p>

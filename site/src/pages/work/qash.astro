@@ -1,5 +1,6 @@
 ---
 import Case from '../../layouts/Case.astro';
+import Deck, { type DeckCard } from '../../components/Deck.astro';
 import Screens from '../../components/case/Screens.astro';
 import Draft from '../../components/case/Draft.astro';
 import { Image } from 'astro:assets';
@@ -35,6 +36,21 @@ const cards = [
   { src: s('bills'), alt: 'Bills home with recurring payments', cap: 'Bills, with recurring plans' },
   { src: s('bill-detail'), alt: 'Recurring electricity bill detail', cap: 'Every plan editable or stoppable' },
   { src: s('rewards'), alt: 'Rewards with available coupons', cap: 'Rewards that pay you back' },
+];
+// Chapters shown as a card deck (ref: nordsecurity.com). Text and screens are the chapters' own, unchanged.
+const chapters: DeckCard[] = [
+  { colour: 'color-mix(in oklab, var(--w-qash) 74%, #0b0b0b)', eyebrow: "Decision 01", title: "Secure without passwords",
+    rows: [{ label: "Insight", text: "Passwords and OTPs were both the weakest security link and the biggest source of friction for returning users." }, { label: "Decision", text: "Face verification during sign-up, coached before the camera opens. Then passkeys for sign-in and for confirming transactions, with a passcode fallback and clear failure states when a passkey can’t be created. There are no passwords at all." }, { label: "Principle", text: "The safest path is the easiest one", big: true }],
+    media: { kind: 'shots', shots: access } },
+  { colour: 'color-mix(in oklab, var(--w-qash) 62%, #0b0b0b)', eyebrow: "Decision 02", title: "Many currencies, one calm home",
+    rows: [{ label: "Insight", text: "Multi-currency apps get crowded fast: balances, rates and account numbers all compete for attention." }, { label: "Decision", text: "Home shows one currency at a time, with Add money and Send as the two big actions. Each currency is a real local account with its own details. Swaps show the live rate as you type, then a review of the rate, fee and what lands." }, { label: "Principle", text: "One currency in focus", big: true }],
+    media: { kind: 'shots', shots: money } },
+  { colour: 'color-mix(in oklab, var(--w-qash) 54%, #0b0b0b)', eyebrow: "Decision 03", title: "A colour for every currency",
+    rows: [{ label: "Insight", text: "When you hold several currencies, the worst mistake is sending from the wrong one." }, { label: "Decision", text: "Currency themes: the whole home recolours to match the active currency (green for naira, violet for pounds and so on), so you know where you are at a glance before you send anything." }, { label: "Principle", text: "Context you can feel", big: true }],
+    media: { kind: 'shots', shots: themes } },
+  { colour: 'color-mix(in oklab, var(--w-qash) 68%, #0b0b0b)', eyebrow: "Decision 04", title: "Cards, bills and rewards that stay out of the way",
+    rows: [{ label: "Scope", text: "Virtual cards for online spending, recurring bill payments and coupon rewards." }, { label: "Decisions", text: "Name and theme each card for its purpose (Netflix, travel, shopping). Fund, freeze and settings sit in one row, and freezing is explained before you tap. Recurring bills can be edited or stopped in two taps. Rewards are coupons you can see, claim and track. A new virtual card is designed to take 30 seconds to create." }, { label: "Principle", text: "Control, always one tap away", big: true }],
+    media: { kind: 'shots', shots: cards } },
 ];
 ---
 <Case
@@ -83,57 +99,8 @@ const cards = [
     <Image src={s('store-2')} alt="Qash store screenshot: earn rewards as you transact" widths={[500, 900]} sizes="(max-width: 900px) 94vw, 31vw" />
   </div>
 
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Decision 01</p>
-      <h2>Secure without passwords</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">Insight</h4><p>Passwords and OTPs were both the weakest security link and the biggest source of friction for returning users.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Face verification during sign-up, coached before the camera opens. Then passkeys for sign-in and for confirming transactions, with a passcode fallback and clear failure states when a passkey can’t be created. There are no passwords at all.</p></div>
-        <div><h4 class="mono">Principle</h4><p class="big">The safest path is the easiest one</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={access} label="Qash verification and passkey screens" /></div>
-  </section>
+  <Deck id="qash-decisions" label="Qash design decisions" level="h3" tabs={[{ label: 'Chapters', cards: chapters }]} />
 
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Decision 02</p>
-      <h2>Many currencies, one calm home</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">Insight</h4><p>Multi-currency apps get crowded fast: balances, rates and account numbers all compete for attention.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Home shows one currency at a time, with Add money and Send as the two big actions. Each currency is a real local account with its own details. Swaps show the live rate as you type, then a review of the rate, fee and what lands.</p></div>
-        <div><h4 class="mono">Principle</h4><p class="big">One currency in focus</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={money} label="Qash home, accounts and swap screens" /></div>
-  </section>
-
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Decision 03</p>
-      <h2>A colour for every currency</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">Insight</h4><p>When you hold several currencies, the worst mistake is sending from the wrong one.</p></div>
-        <div><h4 class="mono">Decision</h4><p>Currency themes: the whole home recolours to match the active currency (green for naira, violet for pounds and so on), so you know where you are at a glance before you send anything.</p></div>
-        <div><h4 class="mono">Principle</h4><p class="big">Context you can feel</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={themes} label="Qash currency theme screens" /></div>
-  </section>
-
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Decision 04</p>
-      <h2>Cards, bills and rewards that stay out of the way</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">Scope</h4><p>Virtual cards for online spending, recurring bill payments and coupon rewards.</p></div>
-        <div><h4 class="mono">Decisions</h4><p>Name and theme each card for its purpose (Netflix, travel, shopping). Fund, freeze and settings sit in one row, and freezing is explained before you tap. Recurring bills can be edited or stopped in two taps. Rewards are coupons you can see, claim and track. A new virtual card is designed to take 30 seconds to create.</p></div>
-        <div><h4 class="mono">Principle</h4><p class="big">Control, always one tap away</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={cards} label="Qash cards, bills and rewards screens" /></div>
-  </section>
 
   <section class="wrap sec">
     <p class="side mono">Reflection</p>

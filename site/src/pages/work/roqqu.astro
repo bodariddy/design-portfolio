@@ -63,8 +63,7 @@ const contracts = [
   { src: s('ct-leaderboard'), alt: 'Trading challenge leaderboard', cap: 'Leaderboards for healthy competition' },
 ];
 
-// Part 2 products, shown as a card deck. Text is the chapter copy, unchanged; each card shows four screens or fewer.
-const pick = (shots: { src: ImageMetadata; alt: string }[], idx: number[]) => idx.map(k => shots[k]);
+// Part 2 products, shown as a card deck. Text and screens are the chapters' own, unchanged.
 const part2: DeckCard[] = [
   {
     colour: '#24308f', eyebrow: 'Chapter 05 · Stocks & Commodities', title: 'Wall Street, from as little as $10',
@@ -74,7 +73,7 @@ const part2: DeckCard[] = [
       { label: 'Design principle', text: 'Explain before you sell', big: true },
       { label: 'Result', text: '20,000+ customers bought stocks by October 2026', big: true },
     ],
-    media: { kind: 'shots', shots: pick(stocks, [0, 1, 2, 3]) },
+    media: { kind: 'shots', shots: stocks },
   },
   {
     colour: '#15405f', eyebrow: 'Chapter 06 · Staking', title: 'Earning on what you hold, honestly',
@@ -107,7 +106,7 @@ const part2: DeckCard[] = [
       { value: '25,000+', label: 'orders across 56 assets' },
     ],
     note: 'Roqqu’s figures.',
-    media: { kind: 'shots', shots: pick(contracts, [0, 2, 3, 5]) },
+    media: { kind: 'shots', shots: contracts },
   },
 ];
 ---
