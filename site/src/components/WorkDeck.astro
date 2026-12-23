@@ -1,0 +1,19 @@
+---
+// Selected work, variant 4: "deck" (ref: nordsecurity.com's card deck, adapted). See Deck.astro for the behaviour.
+// One set of cards for the featured work and one for the other projects, switched with the pill.
+import Deck, { type DeckCard } from './Deck.astro';
+import { featured, others, hasPage, type Project } from '../data/projects';
+
+const card = (p: Project): DeckCard => ({
+  colour: `color-mix(in oklab, var(${p.colour}) 78%, #000)`,
+  eyebrow: `${p.name} · ${p.years}`,
+  title: p.headline,
+  intro: p.story,
+  kpis: p.metrics.slice(0, 3),
+  rows: [{ label: 'Focus', text: p.tags.join(', ') }],
+  href: hasPage(p.slug) ? `/work/${p.slug}` : undefined,
+  media: { kind: 'cover', p },
+});
+---
+<Deck id="work-deck" label="Selected work" heading="Selected work" sub="Seven years of crypto, fintech and platform products. Each one opens into a full case study."
+  tabs={[{ label: 'Selected work', cards: featured.map(card) }, { label: 'Other projects', cards: others.map(card) }]} />

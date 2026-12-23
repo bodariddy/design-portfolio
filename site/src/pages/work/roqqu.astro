@@ -4,6 +4,7 @@ import Screens from '../../components/case/Screens.astro';
 import Draft from '../../components/case/Draft.astro';
 import InteractionWall from '../../components/case/InteractionWall.astro';
 import { Image } from 'astro:assets';
+import Deck, { type DeckCard } from '../../components/Deck.astro';
 
 const img = import.meta.glob<{ default: ImageMetadata }>('../../assets/work/roqqu/*.webp', { eager: true });
 const s = (n: string) => img[`../../assets/work/roqqu/${n}.webp`].default;
@@ -60,6 +61,54 @@ const contracts = [
   { src: s('ct-challenge'), alt: 'Daily trading challenge home', cap: 'Daily challenges with USDC prize pools' },
   { src: s('ct-bronze'), alt: 'Bronze challenge progress and performance summary', cap: 'Progress, rank and rules in one view' },
   { src: s('ct-leaderboard'), alt: 'Trading challenge leaderboard', cap: 'Leaderboards for healthy competition' },
+];
+
+// Part 2 products, shown as a card deck. Text is the chapter copy, unchanged; each card shows four screens or fewer.
+const pick = (shots: { src: ImageMetadata; alt: string }[], idx: number[]) => idx.map(k => shots[k]);
+const part2: DeckCard[] = [
+  {
+    colour: '#24308f', eyebrow: 'Chapter 05 · Stocks & Commodities', title: 'Wall Street, from as little as $10',
+    rows: [
+      { label: 'The brief', text: 'Let users own tokenised US and Nigerian stocks and commodities, 24/7, inside the same app they already trust for crypto. I designed Stocks end to end, covering Nigerian and US equities, with our design manager reviewing the final experience.' },
+      { label: 'What I designed', text: 'A mode switcher that keeps Crypto, Qash, Web3 and Stocks separate but one tap apart. An intro that explains tokenised assets and answers the obvious questions (“Do I really own it?”) before the first buy. Fiat-amount buying, stock detail with financials and news, a dividends dashboard and a shareable first-stock milestone.' },
+      { label: 'Design principle', text: 'Explain before you sell', big: true },
+      { label: 'Result', text: '20,000+ customers bought stocks by October 2026', big: true },
+    ],
+    media: { kind: 'shots', shots: pick(stocks, [0, 1, 2, 3]) },
+  },
+  {
+    colour: '#15405f', eyebrow: 'Chapter 06 · Staking', title: 'Earning on what you hold, honestly',
+    intro: 'Non-custodial staking from the Web3 wallet (ETH, SOL, POL and more), with validation by Everstake.',
+    rows: [
+      { label: 'Design principle', text: 'Trust comes from the fine print', big: true },
+      { label: 'What I designed', text: 'Staking is technical, so we broke it down and showed everything before anyone committed: the APY, the fees and the unbonding period, right in the flow. When funds were unbonding or deactivating, the app said in plain language when the period would end and when the money would be available, then nudged people once it was ready to claim.' },
+    ],
+    media: { kind: 'shots', shots: staking },
+  },
+  {
+    colour: '#33306e', eyebrow: 'Chapter 07 · AEON', title: 'AI signals that show their working',
+    intro: 'AEON scans the market every minute and turns high-probability setups into structured trading signals.',
+    rows: [
+      { label: 'Design principle', text: 'AI should explain, not just predict', big: true },
+      { label: 'What I designed', text: 'Trading moves fast, so AEON does the heavy lifting in the background: each signal leads with what you need to act on, and the reasoning behind it (the setup and the indicators) is one tap away if you want it. Because it’s real money, accepting a signal never places a trade on its own. You fill in the details, review them and confirm before anything executes.' },
+    ],
+    media: { kind: 'shots', shots: aeon },
+  },
+  {
+    colour: '#1b2a4a', eyebrow: 'Chapter 08 · Contracts', title: 'Futures trading, for the rest of us',
+    rows: [
+      { label: 'The brief', text: 'Perpetual futures on crypto, tokenised stocks and commodities: long or short with leverage. A powerful product, and an easy way to lose money if the design hides the risk. We had a few weeks from decision to beta. I designed it end to end, with our design manager reviewing the final experience.' },
+      { label: 'What I designed', text: 'Guided first-timer onboarding and how-to videos. Margin mode and order types explained in one line each, with the safer option recommended. Liquidation price, margin and fees shown before you commit, and slide-to-confirm instead of a tap. Clear close-trade summaries, shareable P&L cards that double as referrals, and daily trading challenges with leaderboards.' },
+      { label: 'Design principle', text: 'Make risk impossible to miss', big: true },
+    ],
+    kpis: [
+      { value: 'NGN 12B+', label: 'traded in the first 100 days (~$8M)' },
+      { value: '33,000+', label: 'traders' },
+      { value: '25,000+', label: 'orders across 56 assets' },
+    ],
+    note: 'Roqqu’s figures.',
+    media: { kind: 'shots', shots: pick(contracts, [0, 2, 3, 5]) },
+  },
 ];
 ---
 <Case
@@ -191,62 +240,8 @@ const contracts = [
     <p class="part-sub">Once the basics earned trust, the business moved fast into new products. My job was to make each one feel like part of the same calm, trustworthy app, for people who had often never invested, staked or traded futures before.</p>
   </div>
 
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Chapter 05 · Stocks &amp; Commodities</p>
-      <h2>Wall Street, from as little as $10</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">The brief</h4><p>Let users own tokenised US and Nigerian stocks and commodities, 24/7, inside the same app they already trust for crypto. I designed Stocks end to end, covering Nigerian and US equities, with our design manager reviewing the final experience.</p></div>
-        <div><h4 class="mono">What I designed</h4><p>A mode switcher that keeps Crypto, Qash, Web3 and Stocks separate but one tap apart. An intro that explains tokenised assets and answers the obvious questions (“Do I really own it?”) before the first buy. Fiat-amount buying, stock detail with financials and news, a dividends dashboard and a shareable first-stock milestone.</p></div>
-        <div><h4 class="mono">Design principle</h4><p class="big">Explain before you sell</p></div>
-        <div><h4 class="mono">Result</h4><p class="big">20,000+ customers bought stocks by October 2026</p></div>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={stocks} label="Stocks and commodities screens" /></div>
-  </section>
-
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Chapter 06 · Staking</p>
-      <h2>Earning on what you hold, honestly</h2>
-      <p class="d-intro">Non-custodial staking from the Web3 wallet (ETH, SOL, POL and more), with validation by Everstake.</p>
-      <div class="d-decision" data-reveal>
-        <h4 class="mono">Design principle</h4>
-        <p class="big">Trust comes from the fine print</p>
-        <p>Staking is technical, so we broke it down and showed everything before anyone committed: the APY, the fees and the unbonding period, right in the flow. When funds were unbonding or deactivating, the app said in plain language when the period would end and when the money would be available, then nudged people once it was ready to claim.</p>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={staking} label="Staking screens" /></div>
-  </section>
-
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Chapter 07 · AEON</p>
-      <h2>AI signals that show their working</h2>
-      <p class="d-intro">AEON scans the market every minute and turns high-probability setups into structured trading signals.</p>
-      <div class="d-decision" data-reveal>
-        <h4 class="mono">Design principle</h4>
-        <p class="big">AI should explain, not just predict</p>
-        <p>Trading moves fast, so AEON does the heavy lifting in the background: each signal leads with what you need to act on, and the reasoning behind it (the setup and the indicators) is one tap away if you want it. Because it’s real money, accepting a signal never places a trade on its own. You fill in the details, review them and confirm before anything executes.</p>
-      </div>
-    </div>
-    <div class="wrap-bleed"><Screens shots={aeon} label="AEON AI signal screens" /></div>
-  </section>
-
-  <section class="decision">
-    <div class="wrap d-head">
-      <p class="mono d-n">Chapter 08 · Contracts</p>
-      <h2>Futures trading, for the rest of us</h2>
-      <div class="d-cols" data-reveal>
-        <div><h4 class="mono">The brief</h4><p>Perpetual futures on crypto, tokenised stocks and commodities: long or short with leverage. A powerful product, and an easy way to lose money if the design hides the risk. We had a few weeks from decision to beta. I designed it end to end, with our design manager reviewing the final experience.</p></div>
-        <div><h4 class="mono">What I designed</h4><p>Guided first-timer onboarding and how-to videos. Margin mode and order types explained in one line each, with the safer option recommended. Liquidation price, margin and fees shown before you commit, and slide-to-confirm instead of a tap. Clear close-trade summaries, shareable P&amp;L cards that double as referrals, and daily trading challenges with leaderboards.</p></div>
-        <div><h4 class="mono">Design principle</h4><p class="big">Make risk impossible to miss</p></div>
-      </div>
-      <ul class="kpis" role="list"><li><b>NGN 12B+</b><span>traded in the first 100 days (~$8M)</span></li><li><b>33,000+</b><span>traders</span></li><li><b>25,000+</b><span>orders across 56 assets</span></li></ul>
-      <p class="kpi-src">Roqqu’s figures.</p>
-    </div>
-    <div class="wrap-bleed"><Screens shots={contracts} label="Contracts futures trading screens" /></div>
-  </section>
+  <!-- Part 2 as a card deck (ref: nordsecurity.com): one card per product, the front one opens. -->
+  <Deck id="part-2" label="Roqqu products designed in part 2" level="h3" tabs={[{ label: 'Products', cards: part2 }]} />
 
   <InteractionWall />
 

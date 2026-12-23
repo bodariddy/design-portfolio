@@ -1,6 +1,6 @@
 ---
 // The homepage body. `variant` swaps how Selected work is shown (grid is the live default;
-// stack and split are previews at /variants/*).
+// stack, split and deck are previews at /variants/*).
 import Loader from './Loader.astro';
 import Blueprint from './Blueprint.astro';
 import WorkGrid from './WorkGrid.astro';
@@ -9,7 +9,7 @@ import Experience from './Experience.astro';
 import Contact from './Contact.astro';
 import { site } from '../data/site';
 
-interface Props { variant?: 'grid' | 'stack' | 'split' }
+interface Props { variant?: 'grid' | 'stack' | 'split' | 'deck' }
 const { variant = 'grid' } = Astro.props;
 const email = site.email;
 ---
