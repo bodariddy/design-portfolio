@@ -22,7 +22,7 @@ const PAGE = { width: '1200px', height: '1697px' }; // A4 proportions at a deskt
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 1577 }, reducedMotion: 'reduce', colorScheme: 'light' });
   await ctx.addInitScript(() => { try { sessionStorage.setItem('introSeen', '1'); localStorage.setItem('theme', 'light'); } catch {} });
   // Chromium stores WebP/PNG images uncompressed in a PDF, so opaque ones are sent to it as JPEG
-  // (capped at 1600px wide). Images with transparency stay lossless but are capped at 1200px.
+  // (capped at 1300px wide). Images with transparency stay lossless but are capped at 1200px.
   await ctx.route(/\.(webp|png|avif)(\?|$)/, async route => {
     const res = await route.fetch();
     const buf = await res.body();
@@ -33,7 +33,7 @@ const PAGE = { width: '1200px', height: '1697px' }; // A4 proportions at a deskt
         const png = await sharp(buf).resize({ width: 1200, withoutEnlargement: true }).png({ compressionLevel: 9, palette: false }).toBuffer();
         return route.fulfill({ response: res, body: png, headers: { ...res.headers(), 'content-type': 'image/png' } });
       }
-      const jpg = await img.resize({ width: 1600, withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+      const jpg = await img.resize({ width: 1300, withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 76, mozjpeg: true }).toBuffer();
       return route.fulfill({ response: res, body: jpg, headers: { ...res.headers(), 'content-type': 'image/jpeg' } });
     } catch { return route.fulfill({ response: res, body: buf }); }
   });

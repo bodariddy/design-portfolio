@@ -9,7 +9,7 @@ import pikepdf
 from pikepdf import Name, PdfImage
 from PIL import Image
 
-MAX_W, QUALITY, MIN_PIXELS = 1100, 78, 200_000
+MAX_W, QUALITY, MIN_PIXELS = 900, 78, 200_000
 
 def shrink(path):
     pdf = pikepdf.open(path, allow_overwriting_input=True)
